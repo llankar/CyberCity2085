@@ -17,6 +17,7 @@ var right_hand := -1
 var left_hand := -1
 var thumb_bone := -1
 var index_bone := -1
+var chest_bone := -1
 var muzzle := Vector3.ZERO
 
 
@@ -39,6 +40,7 @@ static func install(model: Node3D, visual_key: String, loadout: Dictionary, ligh
 		hold.left_hand = left
 		hold.thumb_bone = _find_bone(skeleton, "RightHandThumb4")
 		hold.index_bone = _find_bone(skeleton, "RightHandIndex4")
+		hold.chest_bone = _find_bone(skeleton, "Spine2")
 		hold.muzzle = MUZZLES[item]
 		hold.rifle = preload("res://scripts/studio_arrival_prop.gd").build(item)
 		hold.rifle.name = "TripoRifle"
@@ -59,10 +61,13 @@ static func _find_bone(skeleton: Skeleton3D, suffix: String) -> int:
 
 
 func _process_modification() -> void:
-	rifle.visible = player.assigned_animation == &"Shoot"
-	if not rifle.visible:
-		return
 	var skeleton := get_skeleton()
+	var shooting := player.assigned_animation == &"Shoot"
+	rifle.visible = shooting or chest_bone >= 0
+	if not shooting:
+		if rifle.visible:
+			rifle.global_transform = _stowed_frame(skeleton)
+		return
 	var weight := _grip_weight()
 	var forward := _forward()
 	var right_wrist := skeleton.to_global(skeleton.get_bone_global_pose(right_hand).origin)
@@ -73,6 +78,22 @@ func _process_modification() -> void:
 	_reach(skeleton, left_hand, skeleton.to_local(support))
 	rifle.global_transform = _rifle_frame(right_wrist, forward)
 	_align_trigger_hand(skeleton, right_hand, rifle, weight)
+
+
+func _stowed_frame(skeleton: Skeleton3D) -> Transform3D:
+	var chest_pose := skeleton.get_bone_global_pose(chest_bone)
+	var chest_rest := skeleton.get_bone_global_rest(chest_bone)
+	var model_basis := skeleton.global_basis.orthonormalized()
+	var chest_rotation := chest_pose.basis.orthonormalized() * chest_rest.basis.orthonormalized().inverse()
+	var motion := model_basis * chest_rotation * model_basis.inverse()
+	var forward := _forward()
+	var side := Vector3.UP.cross(forward).normalized()
+	var barrel := motion * (side * 0.6 - Vector3.UP * 0.8)
+	var back := motion * -forward
+	var crosswise := back.cross(barrel).normalized()
+	var basis := Basis(crosswise, barrel.cross(crosswise), barrel)
+	var offset := motion * (-forward * 0.185 + Vector3.UP * 0.08 - side * 0.075)
+	return Transform3D(basis, skeleton.to_global(chest_pose.origin) + offset)
 
 
 func muzzle_at_current_pose() -> Vector3:
