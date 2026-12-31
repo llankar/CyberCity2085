@@ -3396,3 +3396,5 @@ All six Corp 37 robots have been submitted. Corp 37 Sniper entered sharing-only 
 Corp 37 Heavy finished generation. Corp Samurai Commander entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 All six Corp 37 robots finished generation. Corp Samurai Elite entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Corp Samurai Grunt entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
