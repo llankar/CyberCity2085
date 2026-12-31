@@ -3512,3 +3512,5 @@ The Aegis shield fit at -25/0/+65 mm cleared the hand and forearm in all 25 samp
 Joint-weight classification localized the Aegis shield intersections to the shoulders, upper arm, head, neck and upper torso. An arm IK candidate was rejected because it introduced hand penetration in 21 of 25 Melee poses. The joint and candidate measurements are in refined-mounts/contact-audit.
 
 The Aegis diagonal shoulder-rotation candidate kept the hand and forearm clear across 25 samples and passed Move and Shield Bash in Convoy Crossing. Body intersections persisted in 13 poses, so it remains a review candidate. Evidence is under refined-mounts/diagonal22 and refined-mounts/contact-audit.
+
+At 68% shield size, the worst sampled Aegis body penetration fell from 15.514 mm to 9.655 mm. The exact candidate passed Move and Shield Bash in Convoy Crossing. Intersections remain in 12 poses. See refined-mounts/contact-audit/shell-clearance.csv.
