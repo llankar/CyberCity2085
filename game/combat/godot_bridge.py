@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from game.agents.sheet_calculations import compute_derived_stats
+from game.arcade_3d import ARCADE_RECRUIT_MODELS
 from game.battle_maps import select_battle_map_entry
 from game.deployment import selected_deployment_manifest
 from game.enemy_themes import normalize_enemy_theme
@@ -365,7 +366,9 @@ def _agent_payload(character, deployment_bonuses: dict[str, int] | None = None) 
         actions.append("First Aid")
     # Specialist medical rigs and support units have dedicated animations.
     profile, appearance = "", ""
-    portrait_profile, portrait_model = STUDIO_PORTRAITS.get(Path(portrait_path).stem, ("", ""))
+    portrait_id = Path(portrait_path).stem
+    portrait_profile, portrait_model = STUDIO_PORTRAITS.get(portrait_id, ("", ""))
+    portrait_model = portrait_model or ARCADE_RECRUIT_MODELS.get(portrait_id)
     if (portrait_model or "").startswith("arcade_tripo_") or character.role.strip().casefold() in {
         "samurai", "sniper", "psi", "robot"
     }:

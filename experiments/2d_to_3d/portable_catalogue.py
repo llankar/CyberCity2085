@@ -5,9 +5,15 @@ import json
 from pathlib import Path
 import shutil
 import struct
+import sys
 from tempfile import TemporaryDirectory
 
 from catalogue_test_assets import GODOT, catalogue_environment
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from game.arcade_3d import ARCADE_RECRUIT_MODELS
 
 LAB = Path("E:/CyberCity2085/3D")
 
@@ -215,7 +221,9 @@ ARCADE_TRIPO_ACTOR_IDS = (
     "arcade_tripo_power_armor",
 )
 
-RELEASE_ACTOR_IDS = ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS + ARCADE_TRIPO_ACTOR_IDS
+RELEASE_ACTOR_IDS = (
+    ANIMATED_ACTOR_IDS + STATIC_WRECK_IDS + ARCADE_TRIPO_ACTOR_IDS + tuple(ARCADE_RECRUIT_MODELS.values())
+)
 
 
 def portable_catalogue():
@@ -327,7 +335,7 @@ if __name__ == "__main__":
         print(f"Found {len(maps)} map IDs, {len(assets)} map files and {len(actors)} actor exports.")
     elif args.coverage:
         index = LAB / "generated/actor_catalogue/review-catalogue.json"
-        expected = json.loads(index.read_text(encoding="utf-8"))
+        expected = set(json.loads(index.read_text(encoding="utf-8"))) | set(RELEASE_ACTOR_IDS)
         print(json.dumps({"maps": maps, "actors": actor_coverage(expected, portable_actor_exports())}, indent=2))
     else:
         print(json.dumps(maps, indent=2))

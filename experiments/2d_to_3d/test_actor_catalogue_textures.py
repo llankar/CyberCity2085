@@ -68,7 +68,7 @@ def test_corporate_sniper_refit_targets_the_body_and_keeps_weapon_geometry(facti
 
 
 def test_coverage_distinguishes_local_models_from_exact_production_exports():
-    from portable_catalogue import LAB, actor_coverage, portable_actor_exports
+    from portable_catalogue import LAB, RELEASE_ACTOR_IDS, actor_coverage, portable_actor_exports
 
     index = LAB / "generated/actor_catalogue/review-catalogue.json"
     if not index.is_file():
@@ -77,8 +77,9 @@ def test_coverage_distinguishes_local_models_from_exact_production_exports():
     source_atlases = Path(__file__).resolve().parents[2] / "assets/combat_visual/animations"
     assert {atlas.stem for atlas in source_atlases.glob("*.json")} <= expected.keys()
     exports = portable_actor_exports()
-    coverage = actor_coverage(expected, exports)
-    assert set(coverage) == set(expected)
+    expected_ids = set(expected) | set(RELEASE_ACTOR_IDS)
+    coverage = actor_coverage(expected_ids, exports)
+    assert set(coverage) == expected_ids
     assert {row["production_export"] for row in coverage.values() if row["production_export"]} == {
         key for key in exports if key.startswith("individual/")
     }

@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from game.arcade_3d import ARCADE_RECRUIT_MODELS
 from game.character import Character
 from game.combat.godot_bridge import (
     GODOT_COMBAT_PROJECT_DIR,
@@ -48,7 +49,7 @@ def test_studio_profiles_follow_arcade_for_all_recruits():
             unit = _agent_payload(Character(member.name, role=member.role, sex=member.sex))
             assert Path(unit["portrait_path"]).stem == key
             assert unit["studio_profile"] == expected
-            assert unit.get("visual_asset") == asset
+            assert unit.get("visual_asset") == (asset or ARCADE_RECRUIT_MODELS.get(key))
     assert len(named) == 56
     assert _agent_payload(Character("Rook", role="samurai", sex="female"))["studio_profile"] == "female31"
 
@@ -63,10 +64,10 @@ def test_named_squad_uses_distinct_staged_tactical_appearances():
     for name, role, expected in agents:
         assert _agent_payload(Character(name, role=role))["visual_asset"] == expected
         assert (Path("assets/units") / f"{expected}.png").is_file()
-    assert "visual_asset" not in _agent_payload(Character("Rook", role="medic"))
+    assert _agent_payload(Character("Rook", role="medic"))["visual_asset"] == "arcade_tripo_agent_male_25"
 
 
-def test_recruited_squad_reserves_story_appearances_and_uses_role_models():
+def test_recruited_squad_matches_portraits_and_preserves_story_appearances():
     agents = [
         Character("Longshot", role="sniper"),
         Character("Vanta", role="sniper"),
@@ -79,9 +80,11 @@ def test_recruited_squad_reserves_story_appearances_and_uses_role_models():
     assert [unit["name"] for unit in squad] == [agent.name for agent in agents]
     assert models["Longshot"] == "agent_diverse_04_trench_sniper"
     assert models["Oracle"] == "agent_psi"
-    assert len(set(models.values())) == len(agents)
-    assert models["Vanta"] in {"agent_diverse_11_rail_sniper", "agent_diverse_02_longcoat_gunner", "agent_diverse_23_dreadlock_rifle"}
-    assert models["Wisp"] in {"agent_diverse_05_psi_doctor", "agent_diverse_08_holo_hacker", "agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion"}
+    for unit in squad:
+        portrait = Path(unit["portrait_path"]).stem
+        if unit["name"] in ("Vanta", "Iris", "Wisp"):
+            assert unit["visual_asset"] == ARCADE_RECRUIT_MODELS[portrait]
+    assert models["Vanta"] == models["Iris"]
     assert {unit["name"]: unit["visual_asset"] for unit in _squad_payload(reversed(agents), {})} == models
 
 
@@ -96,10 +99,13 @@ def test_robot_recruits_use_distinct_chassis_alongside_wraith():
         }
 
 
-def test_deployed_medics_use_distinct_medical_models():
+def test_deployed_medics_preserve_portrait_models_and_use_fallback_when_unassigned():
     agents = [Character(name, role="medic") for name in ("Echo", "Iris", "Mara")]
     squad = _squad_payload(agents, {})
-    assert {unit["visual_asset"] for unit in squad} == {
+    assert [unit["visual_asset"] for unit in squad[:2]] == [
+        ARCADE_RECRUIT_MODELS[Path(unit["portrait_path"]).stem] for unit in squad[:2]
+    ]
+    assert squad[2]["visual_asset"] in {
         "agent_diverse_06_street_medic",
         "agent_diverse_15_chrome_medic",
         "agent_diverse_20_cyber_doc",
