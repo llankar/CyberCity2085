@@ -3450,3 +3450,5 @@ Anti-Air finished generation. The piloted Robot Combat entered sharing-only Trip
 Mining Combat finished generation. The quadruped K9 Breacher entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Command Titan and Robot Combat finished generation. Robot Recruit Assault entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+K9 Breacher finished generation. Robot Recruit Sentinel entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
