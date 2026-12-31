@@ -3414,3 +3414,5 @@ The piloted Missile Artillery entered sharing-only Tripo H3.5 generation with a 
 All six Corp Samurai robots finished generation. The piloted Riot Walker entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 The piloted Railgun Sniper reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
+
+Assault Mech finished generation. The piloted Flame Unit reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
