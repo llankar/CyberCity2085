@@ -3364,3 +3364,5 @@ Street Medic's prototype transitions from Walk and CoverStudy to MedicalAid both
 Corp 37 Elite has a verified A-pose submission reference with its white and yellow armor, amber optics and visible mechanical joints. The reference is archived in tripo-robots/generation under the work directory.
 
 Corp 37 Grunt has an archived, hash-verified A-pose reference for the Tripo queue.
+
+Corp 37 Heavy has an archived A-pose reference for the piloted giant mech queue. The cockpit and seated pilot are visible in the reference.
