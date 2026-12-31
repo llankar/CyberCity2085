@@ -3434,3 +3434,5 @@ Spider Tank and Pacification Titan finished generation. The piloted Salvage Warb
 Samurai Warbot finished generation. The piloted Killer Medic entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Corp Security finished generation. The piloted Stealth Mech entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Salvage Warbot finished generation. The piloted Twin Cannon entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
