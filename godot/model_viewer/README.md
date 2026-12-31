@@ -3410,3 +3410,5 @@ Corp Samurai Heavy and Psi finished generation. The piloted Assault Mech entered
 The piloted Quadruped Siege entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 The piloted Missile Artillery entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+All six Corp Samurai robots finished generation. The piloted Riot Walker entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
