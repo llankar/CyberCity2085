@@ -103,7 +103,13 @@ def portrait_path_for_robot(identifier: str, role: str = "robot") -> str:
 
 def portrait_path_for_power_armor(identifier: str, role: str = "power_armor") -> str:
     """Return a stable generated portrait path for a power-armor identity."""
-    seed = f"{identifier.strip().lower()}:{role.strip().lower()}:armor"
+    key = identifier.strip().lower()
+    catalogue_id, _, suffix = key.rpartition("_")
+    if key == "cat_armor_aegis" or (catalogue_id == "cat_armor_aegis" and suffix.isdigit()):
+        aegis = f"{PORTRAIT_DIR}/power_armor_aegis.png"
+        if _portrait_exists(aegis):
+            return aegis
+    seed = f"{key}:{role.strip().lower()}:armor"
     index = _stable_index(seed, POWER_ARMOR_PORTRAIT_COUNT)
     path = f"{PORTRAIT_DIR}/power_armor_{index:02d}.png"
     if _portrait_exists(path):

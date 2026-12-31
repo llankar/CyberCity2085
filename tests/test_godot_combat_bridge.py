@@ -131,6 +131,7 @@ def test_aegis_and_mantis_have_distinct_tactical_appearances():
         aegis.id = asset_id
         payload = _asset_payload(aegis, {})
         assert payload["visual_asset"] == "power_armor_aegis"
+        assert payload["portrait_path"] == "assets/ui/portraits/power_armor_aegis.png"
         assert {"Plasma Shot", "Shield Bash"} <= set(payload["actions"])
     assert _asset_payload(assets["cat_armor_mantis"], {})["visual_asset"] == "power_armor"
 
