@@ -3438,3 +3438,5 @@ Corp Security finished generation. The piloted Stealth Mech entered sharing-only
 Salvage Warbot finished generation. The piloted Twin Cannon entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Killer Medic and Stealth Mech finished generation. The piloted Blade Hunter entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+The piloted Anti-Air reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
