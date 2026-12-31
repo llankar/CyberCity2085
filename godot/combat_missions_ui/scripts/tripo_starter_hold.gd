@@ -134,7 +134,10 @@ func _draw_frame(rig: Skeleton3D, sidearm: bool, apply_pose: bool) -> Transform3
 	var frame := carried.interpolate_with(ready, grip_weight)
 	# Guide the grip around the actor's flank during the transfer.
 	var flank := _forward().cross(Vector3.UP)
-	frame.origin += flank * (0.20 if sidearm else 0.32) * sin(PI * grip_weight)
+	var transfer_offset := flank * 0.32
+	if sidearm:
+		transfer_offset = flank * 0.07 + Vector3.UP * 0.10
+	frame.origin += transfer_offset * sin(PI * grip_weight)
 	if not apply_pose:
 		return frame
 	if grip_weight < 1.0 or two_handed:
