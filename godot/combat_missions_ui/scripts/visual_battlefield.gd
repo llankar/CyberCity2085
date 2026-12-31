@@ -2,6 +2,12 @@ extends "res://scripts/battlefield.gd"
 ## Original tactical board and geometry APIs; presentation overrides only.
 const ACTOR_LIGHT_LAYER := 1 << 1
 const BIPED_WALK_CYCLE_TILES := 1.0
+const TRIPO_STORY_MODELS := {
+	"rook": ["agent_samurai", "arcade_tripo_agent_male_14"],
+	"oracle": ["agent_psi", "arcade_tripo_agent_male_16"],
+	"longshot": ["agent_diverse_04_trench_sniper", "arcade_tripo_agent_male_49"],
+	"null": ["agent_diverse_24_hooded_psion", "arcade_tripo_agent_female_06"],
+}
 const NATIVE_FOG_PRIORITY := 100
 const LEGACY_SPECIALIST_MODELS := {
 	"enemy_corp_37_psi": "enemy_psi",
@@ -703,6 +709,13 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			var asset_type := str(token.unit_data.get("asset_type", "")).to_lower()
 			var visual_key := str(token.visual_key)
 			var declared_key := str(token.unit_data.get("visual_asset", ""))
+			if key.begins_with("p") and not token.is_enemy:
+				var profile := str(token.unit_data.get("studio_profile", ""))
+				var story_models: Array = TRIPO_STORY_MODELS.get(profile, [])
+				if not story_models.is_empty() and declared_key == story_models[0]:
+					var tripo_key := str(story_models[1])
+					if _load_actor_scene("individual/" + tripo_key) != null:
+						declared_key = tripo_key
 			var has_arcade_model := declared_key.begins_with("arcade_tripo_agent_") \
 				and declared_key.is_valid_identifier() and _load_actor_scene("individual/" + declared_key) != null
 			if key.begins_with("p") and not token.is_enemy and not has_arcade_model:

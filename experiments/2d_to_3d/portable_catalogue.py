@@ -191,6 +191,10 @@ ANIMATED_ACTOR_IDS = (
 )
 STATIC_WRECK_IDS = tuple(f"{key}_crashed" for key in ANIMATED_ACTOR_IDS if key.startswith("vehicle_aerial_"))
 ARCADE_TRIPO_ACTOR_IDS = (
+    "arcade_tripo_agent_female_06",
+    "arcade_tripo_agent_male_14",
+    "arcade_tripo_agent_male_16",
+    "arcade_tripo_agent_male_49",
     "arcade_tripo_agent_diverse_01_neon_blade",
     "arcade_tripo_agent_diverse_02_longcoat_gunner",
     "arcade_tripo_agent_diverse_03_magenta_pistol",
