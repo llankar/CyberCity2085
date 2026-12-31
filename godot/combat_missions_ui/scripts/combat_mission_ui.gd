@@ -1854,6 +1854,12 @@ func _apply_missile_salvo(center_cell: Vector2i) -> void:
 	var impact_delay := 0.0
 	if visual_mode:
 		var target_position: Vector2 = _battlefield.cell_to_world(center_cell)
+		if action == "Rocket Volley" and _battlefield.has_method("actor_animation_player"):
+			var launcher_key := "p%d" % active_player_index
+			var rocket_launcher = _unit_tokens.get(launcher_key)
+			var player: AnimationPlayer = _battlefield.actor_animation_player(launcher_key)
+			if is_instance_valid(rocket_launcher) and player != null and player.has_animation(&"MissileSalvo"):
+				rocket_launcher.play_action("missile_salvo", target_position)
 		if action in ["Missile Salvo", "Grenade"]:
 			var launcher = _unit_tokens.get("p%d" % active_player_index)
 			if is_instance_valid(launcher):
