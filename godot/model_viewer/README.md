@@ -3358,3 +3358,5 @@ Street Medic's tactical GLB and the archived case-clearance candidate both loade
 Street Medic's case-clearance candidate passed First Aid in the native Convoy Crossing scene after the workspace move. The headless run verified the healing effect, equipment visibility, action-point cost and return to Idle. Visual transition review is pending.
 
 The Tripo vehicle production queue is capped at 35 entries in tripo_vehicle_queue.csv: 21 ground vehicles and 14 active aircraft, split evenly between civilian and military designs. Existing in-game assets remain available.
+
+Street Medic's prototype transitions from Walk and CoverStudy to MedicalAid both passed in the rendered Convoy Crossing test. Case visibility, healing, action-point cost and return to Idle were checked. Production integration remains pending.
