@@ -3430,3 +3430,5 @@ Drone Carrier and Claw Demolisher finished generation. The piloted Samurai Warbo
 The piloted Corp Security entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Spider Tank and Pacification Titan finished generation. The piloted Salvage Warbot entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Samurai Warbot finished generation. The piloted Killer Medic entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
