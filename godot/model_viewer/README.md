@@ -3356,3 +3356,5 @@ Agent acceptance resumed in catalogue order. The six archived and tactical GLBs 
 Street Medic's tactical GLB and the archived case-clearance candidate both loaded in Godot 4.8 with a bound mesh and a skeleton. Across both files, 24 clips and 216 sampled poses passed the native load check. Gameplay transition review is pending.
 
 Street Medic's case-clearance candidate passed First Aid in the native Convoy Crossing scene after the workspace move. The headless run verified the healing effect, equipment visibility, action-point cost and return to Idle. Visual transition review is pending.
+
+The Tripo vehicle production queue is capped at 35 entries in tripo_vehicle_queue.csv: 21 ground vehicles and 14 active aircraft, split evenly between civilian and military designs. Existing in-game assets remain available.
