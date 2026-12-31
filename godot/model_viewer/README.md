@@ -3514,3 +3514,5 @@ Joint-weight classification localized the Aegis shield intersections to the shou
 The Aegis diagonal shoulder-rotation candidate kept the hand and forearm clear across 25 samples and passed Move and Shield Bash in Convoy Crossing. Body intersections persisted in 13 poses, so it remains a review candidate. Evidence is under refined-mounts/diagonal22 and refined-mounts/contact-audit.
 
 At 68% shield size, the worst sampled Aegis body penetration fell from 15.514 mm to 9.655 mm. The exact candidate passed Move and Shield Bash in Convoy Crossing. Intersections remain in 12 poses. See refined-mounts/contact-audit/shell-clearance.csv.
+
+The Aegis shield normal-offset sweep found body intersections at all four offsets. Contact points cluster along the middle of the long axis and span most of the width. The measured shell coordinates and sweep results are in refined-mounts/contact-audit.
