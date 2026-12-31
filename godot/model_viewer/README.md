@@ -3508,3 +3508,5 @@ The 35 vehicle source GLBs are archived on E:. The 33 remaining vehicles were ge
 The 42 equipment catalogue source GLBs were generated and exported using the same Tripo tab as the vehicles. Embedded textures and SHA-256 hashes were checked on E:. The inventory mapping is in `E:/CyberCity2085-work/tripo-equipment/catalogue-downloads.csv`. The final Tripo balance was 1,976 credits. Attachment, retopology and native validation remain open.
 
 The Aegis shield fit at -25/0/+65 mm cleared the hand and forearm in all 25 sampled Melee poses. Body intersections persist in 15 poses. This exact candidate passed Move and Shield Bash in Convoy Crossing. See the refined-mounts folder under the Aegis shield repair for the geometry and Godot logs.
+
+Joint-weight classification localized the Aegis shield intersections to the shoulders, upper arm, head, neck and upper torso. An arm IK candidate was rejected because it introduced hand penetration in 21 of 25 Melee poses. The joint and candidate measurements are in refined-mounts/contact-audit.
