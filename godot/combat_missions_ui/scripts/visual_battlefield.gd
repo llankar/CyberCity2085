@@ -1031,6 +1031,15 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				material.render_priority = NATIVE_FOG_PRIORITY + 1
 				mesh.set_surface_override_material(surface, material)
 	var model_scale := 1.0
+	if kind == "agent" and model_key.begins_with("individual/arcade_tripo_agent_"):
+		var skinned_meshes := pick_meshes.filter(func(mesh: Node) -> bool:
+			return mesh is MeshInstance3D and mesh.skin != null)
+		var bounds := _visible_mesh_bounds(skinned_meshes)
+		# Older Tripo exports use unit-height normalization.
+		if bounds.size.y > 0.001 and bounds.size.y < 1.35:
+			var humanoid_scale := 1.8 / bounds.size.y
+			body.scale *= humanoid_scale
+			body.position.y = (body.position.y - bounds.position.y) * humanoid_scale
 	if visual_key == "robot_support":
 		# Keep the small rotorcraft readable and clear of the board as it settles.
 		body.scale *= 1.35
