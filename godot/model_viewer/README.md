@@ -3442,3 +3442,5 @@ Killer Medic and Stealth Mech finished generation. The piloted Blade Hunter ente
 The piloted Anti-Air reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
 
 Twin Cannon and Blade Hunter finished generation. The piloted Mining Combat mech entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+The piloted Command Titan entered sharing-only Tripo H3.5 generation with a verified 60-credit debit. All twenty dedicated giant mech designs have now been submitted.
