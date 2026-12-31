@@ -3454,3 +3454,5 @@ Command Titan and Robot Combat finished generation. Robot Recruit Assault entere
 K9 Breacher finished generation. Robot Recruit Sentinel entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
 
 Robot Recruit Assault finished generation. The quadruped Robot Support entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Robot Recruit Sentinel finished generation. The piloted Titan Combat entered sharing-only Tripo H3.5 generation with a verified 60-credit debit. All 24 planned piloted mech references have been submitted.
