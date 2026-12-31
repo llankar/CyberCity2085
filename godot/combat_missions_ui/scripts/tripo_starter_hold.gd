@@ -9,9 +9,15 @@ const ITEMS := {
 	"shock_pistol": [0.26, Vector3(0.36, 0.26, 0), Vector3(-0.5, 0.55, 0), Vector3.ZERO],
 }
 
+const CHEST_HOLSTER_MODELS := [
+	"arcade_tripo_agent_diverse_05_psi_doctor",
+	"arcade_tripo_agent_diverse_16_heavy_breacher",
+]
+
 var support := Vector3.ZERO
 var pistol_tip := Vector3.ZERO
 var holster_bone := -1
+var chest_holster := false
 var primary_in_hand := false
 var sidearm_in_hand := false
 
@@ -50,7 +56,8 @@ static func install_starter(model: Node3D, key: String, loadout: Dictionary, dir
 		hold.index_knuckle = index
 		hold.pinky_knuckle = pinky
 		hold.chest_bone = _find_bone(rig, "Spine2")
-		hold.holster_bone = _find_bone(rig, "RightUpLeg")
+		hold.chest_holster = key in CHEST_HOLSTER_MODELS and hold.chest_bone >= 0
+		hold.holster_bone = hold.chest_bone if hold.chest_holster else _find_bone(rig, "RightUpLeg")
 		hold.melee_weapon = main == "katana"
 		hold.sidearm_action = str(loadout.get("sidearm_action", ""))
 		hold.primary_prop = primary
@@ -116,6 +123,8 @@ func _holstered_frame(rig: Skeleton3D) -> Transform3D:
 	var outward := forward.cross(Vector3.UP)
 	var basis := Basis(forward, outward, -Vector3.UP)
 	var offset := outward * 0.085 - Vector3.UP * 0.13
+	if chest_holster:
+		offset = outward * 0.105 + forward * 0.135 - Vector3.UP * 0.08
 	return Transform3D(motion * basis, rig.to_global(pose.origin) + motion * offset)
 
 func muzzle_at_current_pose() -> Vector3:
