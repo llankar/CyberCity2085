@@ -1,0 +1,123 @@
+extends SkeletonModifier3D
+
+const MODEL_KEYS := [
+	"arcade_tripo_agent_male_14",
+	"arcade_tripo_agent_male_16",
+	"arcade_tripo_agent_male_49",
+]
+const ITEMS := ["pulse_rifle", "plasma_carbine"]
+
+var actor: Node3D
+var player: AnimationPlayer
+var rifle: Node3D
+var right_hand := -1
+var left_hand := -1
+var thumb_bone := -1
+var index_bone := -1
+
+
+static func install(model: Node3D, visual_key: String, loadout: Dictionary, light_layer: int) -> void:
+	var item := str(loadout.get("primary_visual", ""))
+	if visual_key not in MODEL_KEYS or item not in ITEMS:
+		return
+	var animation := model.get_meta("animation_player", null) as AnimationPlayer
+	if animation == null or not animation.has_animation("Shoot"):
+		return
+	for skeleton: Skeleton3D in model.find_children("*", "Skeleton3D", true, false):
+		var right := _find_bone(skeleton, "RightHand")
+		var left := _find_bone(skeleton, "LeftHand")
+		if right < 0 or left < 0:
+			continue
+		var hold := new()
+		hold.actor = model
+		hold.player = animation
+		hold.right_hand = right
+		hold.left_hand = left
+		hold.thumb_bone = _find_bone(skeleton, "RightHandThumb4")
+		hold.index_bone = _find_bone(skeleton, "RightHandIndex4")
+		hold.rifle = preload("res://scripts/studio_arrival_prop.gd").build(item)
+		hold.rifle.name = "TripoRifle"
+		hold.rifle.hide()
+		for mesh: MeshInstance3D in hold.rifle.find_children("*", "MeshInstance3D", true, false):
+			mesh.layers |= light_layer
+		model.add_child(hold.rifle)
+		skeleton.add_child(hold)
+		return
+
+
+static func _find_bone(skeleton: Skeleton3D, suffix: String) -> int:
+	for index in skeleton.get_bone_count():
+		if str(skeleton.get_bone_name(index)).ends_with(suffix):
+			return index
+	return -1
+
+
+func _process_modification() -> void:
+	rifle.visible = player.assigned_animation == &"Shoot"
+	if not rifle.visible:
+		return
+	var skeleton := get_skeleton()
+	var phase := player.current_animation_position / player.current_animation_length
+	var weight := smoothstep(0.0, 0.20, phase) * (1.0 - smoothstep(0.80, 1.0, phase))
+	var heading := actor.rotation.y - float(actor.get_meta("facing_offset", 0.0))
+	var forward := Vector3(sin(heading), 0.0, cos(heading))
+	var right_wrist := skeleton.to_global(skeleton.get_bone_global_pose(right_hand).origin)
+	var left_wrist := skeleton.to_global(skeleton.get_bone_global_pose(left_hand).origin)
+	_reach(skeleton, right_hand, skeleton.to_local(right_wrist - forward * 0.24 * weight))
+	right_wrist = skeleton.to_global(skeleton.get_bone_global_pose(right_hand).origin)
+	var support := left_wrist.lerp(right_wrist + forward * 0.225, weight)
+	_reach(skeleton, left_hand, skeleton.to_local(support))
+	var sideways := Vector3.UP.cross(forward).normalized()
+	var basis := Basis(sideways, forward.cross(sideways), forward)
+	rifle.global_transform = Transform3D(basis, right_wrist + Vector3.UP * 0.035)
+	_align_trigger_hand(skeleton, right_hand, rifle, weight)
+
+
+func _reach(skeleton: Skeleton3D, wrist: int, target: Vector3) -> void:
+	var forearm := skeleton.get_bone_parent(wrist)
+	var upper := skeleton.get_bone_parent(forearm)
+	var shoulder := skeleton.get_bone_global_pose(upper).origin
+	var elbow := skeleton.get_bone_global_pose(forearm).origin
+	var hand := skeleton.get_bone_global_pose(wrist).origin
+	var a := shoulder.distance_to(elbow)
+	var b := elbow.distance_to(hand)
+	var direction := (target - shoulder).normalized()
+	var reach := clampf(shoulder.distance_to(target), absf(a - b) + 0.0001, a + b - 0.0001)
+	var along := (a*a - b*b + reach*reach) / (2.0 * reach)
+	var pole := (elbow - shoulder).slide(direction).normalized()
+	var desired_elbow := shoulder + direction * along + pole * sqrt(maxf(0.0, a*a - along*along))
+	_rotate_bone(skeleton, upper, elbow - shoulder, desired_elbow - shoulder)
+	elbow = skeleton.get_bone_global_pose(forearm).origin
+	hand = skeleton.get_bone_global_pose(wrist).origin
+	_rotate_bone(skeleton, forearm, hand - elbow, shoulder + direction * reach - elbow)
+
+func _rotate_bone(skeleton: Skeleton3D, bone: int, source: Vector3, destination: Vector3) -> void:
+	var pose := skeleton.get_bone_global_pose(bone)
+	var parent := skeleton.get_bone_global_pose(skeleton.get_bone_parent(bone))
+	var turn := Quaternion(source.normalized(), destination.normalized())
+	skeleton.set_bone_pose_rotation(bone, (parent.basis.inverse() * Basis(turn) * pose.basis).orthonormalized().get_rotation_quaternion())
+	skeleton.force_update_all_bone_transforms()
+
+
+
+
+func _align_trigger_hand(skeleton: Skeleton3D, wrist: int, prop: Node3D, weight: float) -> void:
+	var thumb := thumb_bone
+	var index := index_bone
+	if thumb < 0 or index < 0:
+		return
+	var palm := skeleton.get_bone_global_pose(wrist)
+	var index_ray := skeleton.get_bone_global_pose(index).origin - palm.origin
+	var thumb_ray := skeleton.get_bone_global_pose(thumb).origin - palm.origin
+	var target_index := skeleton.to_local(prop.to_global(Vector3(0.018, 0.015, 0.045))) - palm.origin
+	var target_thumb := skeleton.to_local(prop.to_global(Vector3(-0.02, -0.024, -0.018))) - palm.origin
+	var first := Quaternion(index_ray.normalized(), target_index.normalized())
+	var axis := target_index.normalized()
+	var turned := (first * thumb_ray).slide(axis).normalized()
+	var goal := target_thumb.slide(axis).normalized()
+	var roll := turned.signed_angle_to(goal, axis)
+	var desired := Basis(Quaternion(axis, roll) * first) * palm.basis
+	var parent := skeleton.get_bone_global_pose(skeleton.get_bone_parent(wrist))
+	var rotation := (parent.basis.inverse() * desired).orthonormalized().get_rotation_quaternion()
+	skeleton.set_bone_pose_rotation(wrist, skeleton.get_bone_pose_rotation(wrist).slerp(rotation, weight))
+	skeleton.force_update_all_bone_transforms()
