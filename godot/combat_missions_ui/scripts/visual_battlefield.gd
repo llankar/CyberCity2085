@@ -560,7 +560,7 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	if socket == null:
 		socket = actor.get_meta("weapon_muzzle_socket", null) as Node3D
 	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D if actor.has_meta("weapon_muzzle_skeleton") else null
-	var tripo_hold: Node = actor.get_meta("tripo_weapon_hold", null) if not missile else null
+	var tripo_hold: Node = actor.get_meta("tripo_weapon_hold") if not missile and actor.has_meta("tripo_weapon_hold") else null
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	if player == null or player.assigned_animation not in ["Shoot", "ShootClose", "MissileSalvo", "CarbineFire"]:
 		return Vector2.INF
