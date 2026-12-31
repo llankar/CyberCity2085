@@ -68,6 +68,8 @@ static func install_starter(model: Node3D, key: String, loadout: Dictionary, dir
 		hold.primary_prop = primary
 		hold.drawn_pistol = secondary
 		hold.support = primary.get_meta("support")
+		if key == "arcade_tripo_agent_male_49" and main == "sniper_rifle":
+			hold.support.y -= 0.035
 		hold.muzzle = primary.get_meta("tip")
 		hold.pistol_tip = secondary.get_meta("tip")
 		model.add_child(primary)
