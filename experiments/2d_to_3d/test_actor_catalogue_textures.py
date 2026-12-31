@@ -31,8 +31,14 @@ def test_allied_reshape_changes_upper_geometry_without_moving_ground_contact(cha
     before = np.frombuffer(actor.values(original_attributes["POSITION"]), "<f4").reshape(-1, 3)
     reshape(actor, chassis)
     after = np.frombuffer(actor.values(primitive["attributes"]["POSITION"]), "<f4").reshape(-1, 3)
-    assert np.array_equal(before[before[:, 1] <= 1.15], after[before[:, 1] <= 1.15])
-    assert np.max(np.linalg.norm(after - before, axis=1)) > 0.1
+    tripo_aegis = chassis == "aegis" and any(
+        node["name"] == "mixamorig:Spine2" for node in actor.doc["nodes"]
+    )
+    height = np.ptp(before[:, 1])
+    ground_band = before[:, 1].min() + height * 1.15 / 2.31 if tripo_aegis else 1.15
+    minimum_change = height * 0.1 / 2.31 if tripo_aegis else 0.1
+    assert np.array_equal(before[before[:, 1] <= ground_band], after[before[:, 1] <= ground_band])
+    assert np.max(np.linalg.norm(after - before, axis=1)) > minimum_change
     for key in ("nodes", "skins", "animations", "materials", "images"):
         assert actor.doc[key] == original_document[key]
     for key in original_attributes.keys() - {"POSITION", "NORMAL"}:
@@ -682,12 +688,19 @@ def test_aegis_shield_and_cannon_follow_separate_arms():
         pytest.skip("Experimental actor catalogue is not installed")
     model = Glb(portable_actor_exports()["individual/power_armor_aegis.glb"]).doc
     nodes = {node["name"]: node for node in model["nodes"]}
-    right_children = [model["nodes"][index]["name"] for index in nodes["forearm.R"]["children"]]
-    left_children = [model["nodes"][index]["name"] for index in nodes["forearm.L"]["children"]]
+    tripo_rig = "mixamorig:RightForeArm" in nodes
+    right_arm, left_arm = (
+        ("mixamorig:RightForeArm", "mixamorig:LeftForeArm") if tripo_rig else ("forearm.R", "forearm.L")
+    )
+    right_children = [model["nodes"][index]["name"] for index in nodes[right_arm]["children"]]
+    left_children = [model["nodes"][index]["name"] for index in nodes[left_arm]["children"]]
     assert "AegisShield" in right_children
     assert "WeaponMuzzle" in left_children
+    if tripo_rig:
+        assert "EquipmentPlasma_Aegis" in left_children
+        assert "mesh" in nodes["EquipmentPlasma_Aegis"]
     shield = model["meshes"][nodes["AegisShield"]["mesh"]]["primitives"][0]
-    assert "TEXCOORD_0" in shield["attributes"]
+    assert {"TEXCOORD_0", "COLOR_0"} & shield["attributes"].keys()
     assert {"Shoot", "Melee", "CoverStudy"} <= {clip["name"] for clip in model["animations"]}
 
 

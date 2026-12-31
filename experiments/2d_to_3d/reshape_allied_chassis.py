@@ -37,6 +37,18 @@ def reshape(actor, chassis):
         y -= .24 * cap
         scale[:, 0] += .26 * plate + .16 * cap
         scale[:, 1] -= .20 * cap
+    elif chassis == "aegis" and "mixamorig:Spine2" in joint_names:
+        # The Tripo rig is shorter in mesh coordinates than the legacy armor.
+        height = float(np.ptp(y))
+        torso_height = (y - y.min()) / height
+        chest_joints = [joint_names.index(name) for name in ("mixamorig:Spine1", "mixamorig:Spine2")]
+        chest = np.sum(weights * np.isin(joints, chest_joints), axis=1)
+        head = np.sum(weights * (joints == joint_names.index("mixamorig:Head")), axis=1)
+        collar = chest * smooth_between(torso_height, 1.55 / 2.31, 2.03 / 2.31)
+        helmet = head * smooth_between(torso_height, 1.88 / 2.31, 1.0)
+        scale[:, 0] += .30 * collar + .12 * helmet
+        scale[:, 2] += .30 * collar
+        y -= (.16 / 2.31) * height * helmet
     else:
         chest = np.sum(weights * (joints == joint_names.index("chest")), axis=1)
         head = np.sum(weights * (joints == joint_names.index("head")), axis=1)
