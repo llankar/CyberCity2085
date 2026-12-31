@@ -90,6 +90,7 @@ func review() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#405060")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("#becbe0")
 	env.ambient_light_energy = .64
 	camera.environment = env
 	var count := 0
