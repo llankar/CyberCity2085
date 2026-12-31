@@ -23,6 +23,10 @@ var muzzle := Vector3.ZERO
 var melee_weapon := false
 var index_knuckle := -1
 var pinky_knuckle := -1
+var holstered_pistol: Node3D
+var drawn_pistol: Node3D
+var sidearm_action := ""
+var use_sidearm := false
 
 
 static func install(model: Node3D, visual_key: String, loadout: Dictionary, light_layer: int) -> void:
@@ -36,8 +40,9 @@ static func install(model: Node3D, visual_key: String, loadout: Dictionary, ligh
 		var left := _find_bone(skeleton, "LeftHand")
 		if right < 0 or left < 0:
 			continue
+		var holstered: Node3D
 		if secondary == "shock_pistol" and secondary != item:
-			_install_holster(model, skeleton, light_layer)
+			holstered = _install_holster(model, skeleton, light_layer)
 		var is_blade := item == "monoblade"
 		var action := &"Melee" if is_blade else &"Shoot"
 		if (not is_blade and not MUZZLES.has(item)) or animation == null or not animation.has_animation(action):
@@ -66,16 +71,24 @@ static func install(model: Node3D, visual_key: String, loadout: Dictionary, ligh
 		for mesh: MeshInstance3D in hold.primary_prop.find_children("*", "MeshInstance3D", true, false):
 			mesh.layers |= light_layer
 		model.add_child(hold.primary_prop)
+		hold.holstered_pistol = holstered
+		hold.sidearm_action = str(loadout.get("sidearm_action", ""))
+		if holstered != null and not hold.sidearm_action.is_empty():
+			hold.drawn_pistol = holstered.duplicate() as Node3D
+			hold.drawn_pistol.name = "TripoDrawnPistol"
+			hold.drawn_pistol.hide()
+			model.add_child(hold.drawn_pistol)
 		skeleton.add_child(hold)
+		model.set_meta("tripo_weapon_hold", hold)
 		if not is_blade:
 			model.set_meta("tripo_rifle_hold", hold)
 		return
 
 
-static func _install_holster(model: Node3D, skeleton: Skeleton3D, light_layer: int) -> void:
+static func _install_holster(model: Node3D, skeleton: Skeleton3D, light_layer: int) -> Node3D:
 	var thigh := _find_bone(skeleton, "RightUpLeg")
 	if thigh < 0:
-		return
+		return null
 	var holster := BoneAttachment3D.new()
 	holster.name = "TripoSidearmHolster"
 	holster.bone_idx = thigh
@@ -93,6 +106,7 @@ static func _install_holster(model: Node3D, skeleton: Skeleton3D, light_layer: i
 	pistol.transform = rest.affine_inverse() * Transform3D(Basis(forward, outward, -up).scaled(Vector3.ONE * scale), rest.origin + offset)
 	for mesh: MeshInstance3D in pistol.find_children("*", "MeshInstance3D", true, false):
 		mesh.layers |= light_layer
+	return pistol
 
 
 static func _find_bone(skeleton: Skeleton3D, suffix: String) -> int:
@@ -102,10 +116,24 @@ static func _find_bone(skeleton: Skeleton3D, suffix: String) -> int:
 	return -1
 
 
+func select_action(action_name: String) -> void:
+	use_sidearm = drawn_pistol != null and action_name == sidearm_action
+
+
+func has_muzzle() -> bool:
+	return use_sidearm or not melee_weapon
+
+
 func _process_modification() -> void:
 	var skeleton := get_skeleton()
 	var action := &"Melee" if melee_weapon else &"Shoot"
-	var wielding := player.assigned_animation == action
+	var pistol_firing := use_sidearm and player.assigned_animation == &"Shoot"
+	if drawn_pistol != null:
+		drawn_pistol.visible = pistol_firing
+		holstered_pistol.visible = not pistol_firing
+		if pistol_firing:
+			drawn_pistol.global_transform = _pistol_frame(skeleton)
+	var wielding := player.assigned_animation == action and not pistol_firing
 	primary_prop.visible = wielding or chest_bone >= 0
 	if not wielding:
 		if primary_prop.visible:
@@ -153,8 +181,15 @@ func _stowed_frame(skeleton: Skeleton3D) -> Transform3D:
 	return Transform3D(basis, skeleton.to_global(chest_pose.origin) + offset)
 
 
+func _pistol_frame(skeleton: Skeleton3D) -> Transform3D:
+	var hand := skeleton.to_global(skeleton.get_bone_global_pose(right_hand).origin)
+	return _rifle_frame(hand, _forward())
+
+
 func muzzle_at_current_pose() -> Vector3:
 	var skeleton := get_skeleton()
+	if use_sidearm:
+		return _pistol_frame(skeleton) * Vector3(0, 0.075, 0.182)
 	var forward := _forward()
 	var hand := skeleton.get_bone_global_pose(right_hand).origin
 	var forearm := skeleton.get_bone_parent(right_hand)

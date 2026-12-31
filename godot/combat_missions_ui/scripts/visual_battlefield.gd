@@ -535,6 +535,8 @@ func _update_environment_uvs(camera: Camera3D) -> void:
 func weapon_animation_action(key: String, action_name: String, fallback: String, adjacent := false) -> String:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if is_instance_valid(actor):
+		if actor.has_meta("tripo_weapon_hold"):
+			actor.get_meta("tripo_weapon_hold").select_action(action_name)
 		if actor.has_meta("studio_sidearm"):
 			preload("res://scripts/studio_battle_cast.gd").select_visual(actor, action_name)
 		if action_name == "Plasma Burst" and actor.has_meta("carbine_muzzle"):
@@ -558,11 +560,12 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	if socket == null:
 		socket = actor.get_meta("weapon_muzzle_socket", null) as Node3D
 	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D if actor.has_meta("weapon_muzzle_skeleton") else null
-	var tripo_hold: Node = actor.get_meta("tripo_rifle_hold", null) if not missile else null
-	if socket == null and skeleton == null and tripo_hold == null:
-		return Vector2.INF
+	var tripo_hold: Node = actor.get_meta("tripo_weapon_hold", null) if not missile else null
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	if player == null or player.assigned_animation not in ["Shoot", "ShootClose", "MissileSalvo", "CarbineFire"]:
+		return Vector2.INF
+	var tripo_muzzle: bool = tripo_hold != null and player.assigned_animation == &"Shoot" and tripo_hold.has_muzzle()
+	if socket == null and skeleton == null and not tripo_muzzle and player.assigned_animation != &"CarbineFire":
 		return Vector2.INF
 	if player.assigned_animation == "CarbineFire":
 		socket = actor.get_meta("carbine_muzzle", null) as Node3D
@@ -570,7 +573,7 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 			return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
-	if tripo_hold != null and player.assigned_animation == &"Shoot":
+	if tripo_muzzle:
 		var tip: Vector3 = tripo_hold.muzzle_at_current_pose()
 		player.seek(elapsed, true)
 		return _environment_point_to_world(tip)
