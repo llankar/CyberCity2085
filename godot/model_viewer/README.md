@@ -3370,3 +3370,5 @@ Corp 37 Heavy has an archived A-pose reference for the piloted giant mech queue.
 Corp 37 Psi has an archived, hash-verified A-pose submission reference based on its in-game appearance.
 
 Corp 37 Sniper has an archived, hash-verified A-pose submission reference based on its in-game appearance. All six Corp 37 robot references are ready.
+
+Corp Samurai Commander and Elite have archived, hash-verified A-pose submission references. Eight of the forty robot references are ready.
