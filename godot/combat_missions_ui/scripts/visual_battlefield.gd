@@ -1269,7 +1269,11 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			actor.set_meta("missile_muzzle", missile_muzzle)
 		if player.has_animation("Walk") and kind in ["agent", "enemy", "robot"]:
 			var cycle_tiles := BIPED_WALK_CYCLE_TILES
-			if visual_key in CALIBRATED_ARCADE_WALK_MODELS:
+			var walk_cycle_marker := body.find_child("WalkCycleDistance", true, false) as Node3D
+			# The marker's local X records the distance per cycle in board tiles.
+			if walk_cycle_marker != null and is_finite(walk_cycle_marker.position.x) and walk_cycle_marker.position.x > 0.0:
+				cycle_tiles = walk_cycle_marker.position.x
+			elif visual_key in CALIBRATED_ARCADE_WALK_MODELS:
 				cycle_tiles = float(CALIBRATED_ARCADE_WALK_MODELS[visual_key])
 				actor.set_meta("arcade_walk_corner", true)
 				actor.set_meta("walk_blend_seconds", 0.16)
