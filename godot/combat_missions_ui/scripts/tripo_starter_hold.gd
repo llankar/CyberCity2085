@@ -14,6 +14,7 @@ const CHEST_HOLSTER_MODELS := [
 	"arcade_tripo_agent_diverse_16_heavy_breacher",
 ]
 
+var grip_fingers: Array[int] = []
 var support := Vector3.ZERO
 var pistol_tip := Vector3.ZERO
 var holster_bone := -1
@@ -57,6 +58,12 @@ static func install_starter(model: Node3D, key: String, loadout: Dictionary, dir
 		hold.chest_holster = key in CHEST_HOLSTER_MODELS and hold.chest_bone >= 0
 		hold.holster_bone = hold.chest_bone if hold.chest_holster else _find_bone(rig, "RightUpLeg")
 		hold.melee_weapon = main == "katana"
+		if hold.melee_weapon:
+			for digit in ["Thumb", "Index", "Middle", "Ring", "Pinky"]:
+				for segment in [1, 2, 3]:
+					var finger := _find_bone(rig, "RightHand%s%d" % [digit, segment])
+					if finger >= 0:
+						hold.grip_fingers.append(finger)
 		hold.sidearm_action = str(loadout.get("sidearm_action", ""))
 		hold.primary_prop = primary
 		hold.drawn_pistol = secondary
@@ -155,6 +162,12 @@ func _draw_frame(rig: Skeleton3D, sidearm: bool, apply_pose: bool) -> Transform3
 	if two_handed:
 		var left := rig.to_global(rig.get_bone_global_pose(left_hand).origin)
 		_reach(rig, left_hand, rig.to_local(left.lerp(frame * support, grip_weight)))
+	if melee_weapon and not sidearm and grip_weight > 0.0:
+		# Ease the authored finger overcurl while the katana is in the hand.
+		for finger in grip_fingers:
+			var rest := rig.get_bone_rest(finger).basis.orthonormalized().get_rotation_quaternion()
+			var pose := rig.get_bone_pose_rotation(finger)
+			rig.set_bone_pose_rotation(finger, pose.slerp(rest, grip_weight * 0.55))
 	return frame
 
 func _holstered_frame(rig: Skeleton3D) -> Transform3D:
