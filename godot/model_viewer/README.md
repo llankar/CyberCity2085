@@ -3520,3 +3520,5 @@ The Aegis shield normal-offset sweep found body intersections at all four offset
 The centered thickness adjustment preserved the 82% Aegis shield's face dimensions and reduced measured body penetration from 11.667 to 4.618 mm. The tested shell is closed and the candidate passed Move and Shield Bash. Body intersections persist in 13 of 25 poses. See refined-mounts/thin-center.
 
 The thinned Aegis shield cleared the hand and forearm in 78 samples across six clips, but body intersections also occurred outside Melee. None of five additional mount offsets removed all sampled Melee intersections. See refined-mounts/contact-audit for the clip and offset results.
+
+The current agent delivery audit matched all 127 Tripo source hashes and all 127 review candidate hashes. Godot 4.8 passed 1,524 native clip checks at 17 samples each. Per-agent results and the engine log are under E:/CyberCity2085-work/tripo-agents/reference-audit/agent-delivery-audit/. This covers scene loading and finite animation poses; artistic acceptance remains open.
