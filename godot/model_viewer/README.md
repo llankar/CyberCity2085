@@ -3446,3 +3446,5 @@ Twin Cannon and Blade Hunter finished generation. The piloted Mining Combat mech
 The piloted Command Titan entered sharing-only Tripo H3.5 generation with a verified 60-credit debit. All twenty dedicated giant mech designs have now been submitted.
 
 Anti-Air finished generation. The piloted Robot Combat entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+Mining Combat finished generation. The quadruped K9 Breacher entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
