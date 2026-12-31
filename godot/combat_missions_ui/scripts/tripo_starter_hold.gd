@@ -138,8 +138,12 @@ func _draw_frame(rig: Skeleton3D, sidearm: bool, apply_pose: bool) -> Transform3
 	if not apply_pose:
 		return frame
 	if grip_weight < 1.0 or two_handed:
-		var wrist := rig.to_global(rig.get_bone_global_pose(right_hand).origin)
-		_reach(rig, right_hand, rig.to_local(frame.origin - (blade.origin - wrist)))
+		var wrist := rig.get_bone_global_pose(right_hand).origin
+		var palm_offset := rig.to_local(blade.origin) - wrist
+		_reach(rig, right_hand, rig.to_local(frame.origin) - palm_offset)
+		var moved_wrist := rig.get_bone_global_pose(right_hand).origin
+		var moved_palm := rig.to_local(_blade_frame(rig).origin) - moved_wrist
+		_rotate_bone(rig, right_hand, moved_palm, palm_offset)
 	if two_handed:
 		var left := rig.to_global(rig.get_bone_global_pose(left_hand).origin)
 		_reach(rig, left_hand, rig.to_local(left.lerp(frame * support, grip_weight)))
