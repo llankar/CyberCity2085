@@ -11,6 +11,9 @@ const ITEMS := {
 
 var support := Vector3.ZERO
 var pistol_tip := Vector3.ZERO
+var holster_bone := -1
+var primary_in_hand := false
+var sidearm_in_hand := false
 
 static func install_starter(model: Node3D, key: String, loadout: Dictionary, directory: String, layer: int) -> void:
 	if not key.begins_with("arcade_tripo_agent_") or model.has_meta("tripo_weapon_hold"):
@@ -46,6 +49,8 @@ static func install_starter(model: Node3D, key: String, loadout: Dictionary, dir
 		hold.left_hand = left
 		hold.index_knuckle = index
 		hold.pinky_knuckle = pinky
+		hold.chest_bone = _find_bone(rig, "Spine2")
+		hold.holster_bone = _find_bone(rig, "RightUpLeg")
 		hold.melee_weapon = main == "katana"
 		hold.sidearm_action = str(loadout.get("sidearm_action", ""))
 		hold.primary_prop = primary
@@ -85,13 +90,33 @@ static func _load_prop(directory: String, item: String, layer: int) -> Node3D:
 	return mount
 
 func _process_modification() -> void:
+	var rig := get_skeleton()
 	var shooting := player.assigned_animation in [&"Shoot", &"ShootClose"]
-	drawn_pistol.visible = shooting and use_sidearm
-	primary_prop.visible = (player.assigned_animation == &"Melee" if melee_weapon else shooting and not use_sidearm)
-	if drawn_pistol.visible:
-		drawn_pistol.global_transform = _blade_frame(get_skeleton())
-	if primary_prop.visible:
-		primary_prop.global_transform = _blade_frame(get_skeleton()) if melee_weapon else _long_gun_frame(get_skeleton(), true)
+	sidearm_in_hand = shooting and use_sidearm
+	primary_in_hand = (player.assigned_animation == &"Melee" if melee_weapon else shooting and not use_sidearm)
+	drawn_pistol.visible = sidearm_in_hand or holster_bone >= 0
+	primary_prop.visible = primary_in_hand or chest_bone >= 0
+	if sidearm_in_hand:
+		drawn_pistol.global_transform = _blade_frame(rig)
+	elif drawn_pistol.visible:
+		drawn_pistol.global_transform = _holstered_frame(rig)
+	if primary_in_hand:
+		primary_prop.global_transform = _blade_frame(rig) if melee_weapon else _long_gun_frame(rig, true)
+	elif primary_prop.visible:
+		var frame := _stowed_frame(rig)
+		frame.origin -= _forward() * 0.06
+		primary_prop.global_transform = frame
+
+func _holstered_frame(rig: Skeleton3D) -> Transform3D:
+	var rest := rig.get_bone_global_rest(holster_bone).basis.orthonormalized()
+	var pose := rig.get_bone_global_pose(holster_bone)
+	var world := rig.global_basis.orthonormalized()
+	var motion := world * pose.basis.orthonormalized() * rest.inverse() * world.inverse()
+	var forward := _forward()
+	var outward := forward.cross(Vector3.UP)
+	var basis := Basis(forward, outward, -Vector3.UP)
+	var offset := outward * 0.085 - Vector3.UP * 0.13
+	return Transform3D(motion * basis, rig.to_global(pose.origin) + motion * offset)
 
 func muzzle_at_current_pose() -> Vector3:
 	if use_sidearm:
