@@ -3372,3 +3372,5 @@ Corp 37 Psi has an archived, hash-verified A-pose submission reference based on 
 Corp 37 Sniper has an archived, hash-verified A-pose submission reference based on its in-game appearance. All six Corp 37 robot references are ready.
 
 Corp Samurai Commander and Elite have archived, hash-verified A-pose submission references. Eight of the forty robot references are ready.
+
+Corp Samurai Grunt and the human-piloted Heavy have archived, hash-verified A-pose references. Ten robot references are ready for Tripo submission.
