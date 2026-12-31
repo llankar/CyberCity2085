@@ -104,6 +104,14 @@ const CALIBRATED_ARCADE_WALK_MODELS := {
 	"arcade_tripo_agent_psi": 1.93,
 	"arcade_tripo_agent_samurai": 1.91,
 }
+const ARCADE_ARMOR_WALK_TUNING := {
+	"arcade_tripo_power_armor": [1.05, true],
+	"arcade_tripo_power_armor_05": [1.35, true],
+	"arcade_tripo_power_armor_06": [1.31, true],
+	"arcade_tripo_power_armor_15": [1.18, false],
+	"arcade_tripo_power_armor_18": [1.31, true],
+	"arcade_tripo_power_armor_22": [1.37, true],
+}
 const TRIPO_STORY_MODELS := {
 	"rook": ["agent_samurai", "arcade_tripo_agent_male_14"],
 	"oracle": ["agent_psi", "arcade_tripo_agent_male_16"],
@@ -1265,6 +1273,12 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				cycle_tiles = float(CALIBRATED_ARCADE_WALK_MODELS[visual_key])
 				actor.set_meta("arcade_walk_corner", true)
 				actor.set_meta("walk_blend_seconds", 0.16)
+			elif visual_key in ARCADE_ARMOR_WALK_TUNING:
+				var tuning: Array = ARCADE_ARMOR_WALK_TUNING[visual_key]
+				cycle_tiles = float(tuning[0])
+				if tuning[1]:
+					actor.set_meta("arcade_walk_corner", true)
+					actor.set_meta("walk_blend_seconds", 0.16)
 			elif equipped_novatek:
 				cycle_tiles = 0.836674
 			elif rigged_novatek_sniper:
