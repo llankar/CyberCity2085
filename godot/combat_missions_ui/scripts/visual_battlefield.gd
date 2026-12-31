@@ -558,7 +558,8 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 	if socket == null:
 		socket = actor.get_meta("weapon_muzzle_socket", null) as Node3D
 	var skeleton := actor.get_meta("weapon_muzzle_skeleton") as Skeleton3D if actor.has_meta("weapon_muzzle_skeleton") else null
-	if socket == null and skeleton == null:
+	var tripo_hold: Node = actor.get_meta("tripo_rifle_hold", null) if not missile else null
+	if socket == null and skeleton == null and tripo_hold == null:
 		return Vector2.INF
 	var player := actor.get_meta("animation_player") as AnimationPlayer
 	if player == null or player.assigned_animation not in ["Shoot", "ShootClose", "MissileSalvo", "CarbineFire"]:
@@ -569,6 +570,10 @@ func weapon_muzzle_position(key: String, tokens: Dictionary, sample_time := 0.22
 			return Vector2.INF
 	var elapsed := player.current_animation_position
 	player.seek(minf(sample_time, player.current_animation_length), true)
+	if tripo_hold != null and player.assigned_animation == &"Shoot":
+		var tip: Vector3 = tripo_hold.muzzle_at_current_pose()
+		player.seek(elapsed, true)
+		return _environment_point_to_world(tip)
 	if player.assigned_animation in ["Shoot","CarbineFire"] and actor.has_meta("studio_driver"):
 		var driver: Node = actor.get_meta("studio_driver")
 		if driver.has_method("shared_grip") and driver.action_visual and driver.carry and driver.carry.has_meta("emitter"):
