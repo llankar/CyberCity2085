@@ -3426,3 +3426,5 @@ Flame Unit finished generation. The piloted Spider Tank entered sharing-only Tri
 The piloted Pacification Titan reference was archived and its sharing-only Tripo H3.5 generation was submitted with a verified 60-credit debit.
 
 Drone Carrier and Claw Demolisher finished generation. The piloted Samurai Warbot entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
+
+The piloted Corp Security entered sharing-only Tripo H3.5 generation with a verified 60-credit debit.
