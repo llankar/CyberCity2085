@@ -189,7 +189,8 @@ func capture_agent_actions(combat, output: String) -> bool:
 	var captured_agents := 0
 	for index in combat.player_units.size():
 		var unit: Dictionary = combat.player_units[index]
-		if not str(unit.visual_asset).begins_with("agent_"):
+		var visual := str(unit.visual_asset)
+		if not visual.begins_with("agent_") and not visual.begins_with("arcade_tripo_agent_"):
 			continue
 		captured_agents += 1
 		var key := "p%d" % index
