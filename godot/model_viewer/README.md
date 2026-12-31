@@ -3484,3 +3484,5 @@ All 23 Walk candidates passed the two-tile Convoy Crossing route in Godot 4.8 fo
 Nine armor 04 stride distances were tested on the same Convoy Crossing route. The 1.10 setting reduced the RMS near-floor motion proxy slightly for both feet but raised the right-foot median from 11.516 to 21.752 mm. No tested cadence resolved both feet consistently. See stride-comparison.csv in the Walk pilot folder.
 
 The armor 04 right-foot IK pilot passed the same native route. For the targeted 0.79 to 1.09 second window, median near-ground right sole displacement fell from 9.628 to 1.097 mm on 14 paired steps. The full-cycle peak remains 75.925 mm. See right-foot-ik/comparison.csv in the Walk pilot folder.
+
+The armor 04 touchdown pilot advanced the right foot during swing. Its worst sampled near-floor sole-center movement fell from 75.925 to 49.509 mm on the same Convoy Crossing route. The eight side-view frames and comparative measurements are in right-foot-touchdown under the Walk pilot folder. Residual movement remains under review.
