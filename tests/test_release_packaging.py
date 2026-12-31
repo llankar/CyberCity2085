@@ -387,3 +387,21 @@ def test_frozen_build_footer_retains_actual_packaged_identity(tmp_path, monkeypa
     version.build_label.cache_clear()
     assert version.build_label()=="BUILD abc1234"
     version.build_label.cache_clear()
+
+
+def test_portable_catalogue_includes_arcade_starter_equipment(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "experiments" / "2d_to_3d"))
+    import portable_catalogue as catalogue
+
+    monkeypatch.setattr(catalogue, "LAB", tmp_path)
+    monkeypatch.setattr(catalogue, "ACTOR_EXPORTS", {})
+    monkeypatch.setattr(catalogue, "RELEASE_ACTOR_IDS", ())
+    equipment = tmp_path / "current-catalogue" / "actors_3d" / "equipment"
+    equipment.mkdir(parents=True)
+    ids = ("katana", "sniper_rifle", "arc_caster", "heavy_pistol", "shock_pistol")
+    for item in ids:
+        (equipment / f"{item}.glb").touch()
+
+    assert catalogue.portable_actor_exports() == {
+        f"equipment/{item}.glb": equipment / f"{item}.glb" for item in ids
+    }

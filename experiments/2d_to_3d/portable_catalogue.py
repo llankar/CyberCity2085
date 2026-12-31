@@ -255,6 +255,8 @@ def portable_actor_exports():
         **{f"{kind}.glb": (root / source).resolve(strict=True) for kind, source in ACTOR_EXPORTS.items()},
         **{f"individual/{key}.glb": (individual / f"{key}.glb").resolve(strict=True)
            for key in RELEASE_ACTOR_IDS},
+        **{f"equipment/{key}.glb": (individual.parent / "equipment" / f"{key}.glb").resolve(strict=True)
+           for key in ("katana", "sniper_rifle", "arc_caster", "heavy_pistol", "shock_pistol")},
     }
 
 
