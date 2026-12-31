@@ -3360,3 +3360,5 @@ Street Medic's case-clearance candidate passed First Aid in the native Convoy Cr
 The Tripo vehicle production queue is capped at 35 entries in tripo_vehicle_queue.csv: 21 ground vehicles and 14 active aircraft, split evenly between civilian and military designs. Existing in-game assets remain available.
 
 Street Medic's prototype transitions from Walk and CoverStudy to MedicalAid both passed in the rendered Convoy Crossing test. Case visibility, healing, action-point cost and return to Idle were checked. Production integration remains pending.
+
+Corp 37 Elite has a verified A-pose submission reference with its white and yellow armor, amber optics and visible mechanical joints. The reference is archived in tripo-robots/generation under the work directory.
