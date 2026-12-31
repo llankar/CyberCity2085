@@ -3518,3 +3518,5 @@ At 68% shield size, the worst sampled Aegis body penetration fell from 15.514 mm
 The Aegis shield normal-offset sweep found body intersections at all four offsets. Contact points cluster along the middle of the long axis and span most of the width. The measured shell coordinates and sweep results are in refined-mounts/contact-audit.
 
 The centered thickness adjustment preserved the 82% Aegis shield's face dimensions and reduced measured body penetration from 11.667 to 4.618 mm. The tested shell is closed and the candidate passed Move and Shield Bash. Body intersections persist in 13 of 25 poses. See refined-mounts/thin-center.
+
+The thinned Aegis shield cleared the hand and forearm in 78 samples across six clips, but body intersections also occurred outside Melee. None of five additional mount offsets removed all sampled Melee intersections. See refined-mounts/contact-audit for the clip and offset results.
