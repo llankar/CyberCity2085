@@ -177,21 +177,40 @@ func collect_catalogue_paths(root: String, relative: String) -> void:
 func filter_catalogue(query: String) -> void:
 	catalogue_list.clear()
 	var term := query.strip_edges().replace("_", " ")
+	var matching := PackedStringArray()
+	var counterparts := {}
 	for path in catalogue_paths:
+		var file := path.get_file()
+		if file.begins_with("arcade_tripo_"):
+			counterparts[path.get_base_dir().path_join(file.trim_prefix("arcade_tripo_"))] = true
 		if term.is_empty() or path.replace("_", " ").containsn(term):
-			var label := path.get_file().get_basename().replace("_", " ")
-			var category := path.get_base_dir().get_file()
-			if category == "equipment":
-				label += "  ·  Équipement"
-			elif category == "maps_3d":
-				label += "  ·  Décor"
-			var row := catalogue_list.add_item(label)
-			catalogue_list.set_item_metadata(row, path)
-			catalogue_list.set_item_tooltip(row, path)
+			matching.append(path)
+	for path in matching:
+		if not counterparts.has(path):
+			add_catalogue_entry(path, false)
+	for path in matching:
+		if counterparts.has(path):
+			add_catalogue_entry(path, true)
 	if catalogue_list.item_count > 0:
 		catalogue_list.select(0)
 	catalogue_dialog.get_ok_button().disabled = catalogue_list.item_count == 0
 	catalogue_dialog.title = "Catalogue 3D · %d modèles" % catalogue_list.item_count
+
+func add_catalogue_entry(path: String, has_arcade_variant: bool) -> void:
+	var file := path.get_file()
+	var label := file.get_basename().replace("_", " ")
+	var category := path.get_base_dir().get_file()
+	if file.begins_with("arcade_tripo_"):
+		label = file.trim_prefix("arcade_tripo_").get_basename().replace("_", " ") + "  ·  Arcade Tripo"
+	elif has_arcade_variant:
+		label += "  ·  Variante historique"
+	elif category == "equipment":
+		label += "  ·  Équipement"
+	elif category == "maps_3d":
+		label += "  ·  Décor"
+	var row := catalogue_list.add_item(label)
+	catalogue_list.set_item_metadata(row, path)
+	catalogue_list.set_item_tooltip(row, path)
 
 func show_catalogue_model() -> void:
 	var selection := catalogue_list.get_selected_items()
@@ -301,13 +320,19 @@ func collect_clips() -> void:
 	play.disabled = false
 	speed.disabled = false
 	timeline.editable = true
-	clips.select(0)
-	select_clip(0)
+	var initial := 0
+	for index in tracks.size():
+		if tracks[index].clip == &"Idle":
+			initial = index
+			break
+	clips.select(initial)
+	select_clip(initial)
 
 func select_clip(index: int) -> void:
 	for player in players:
 		player.stop()
 	var track := tracks[index]
+	update_clip_equipment(track.clip)
 	var player: AnimationPlayer = track.player
 	player.speed_scale = speeds[speed.selected]
 	player.play(track.clip)
@@ -316,6 +341,26 @@ func select_clip(index: int) -> void:
 	timeline.max_value = player.get_animation(track.clip).length
 	timeline.set_value_no_signal(0.0)
 	play.text = "Lecture"
+
+func update_clip_equipment(clip: StringName) -> void:
+	var fire := clip in [&"Shoot", &"ShootStudy", &"ShootClose", &"Pistol_Attack"]
+	var cover := str(clip).begins_with("Cover")
+	var drawn := fire or (cover and model.find_child("EquipmentDrawnInCover", true, false) != null)
+	var visibility := {
+		"EquipmentDrawn_*": drawn,
+		"EquipmentThrown_*": fire,
+		"EquipmentHolstered_*": not drawn,
+		"EquipmentMelee_*": clip in [&"Melee", &"Attack"],
+		"EquipmentCarbine_*": clip == &"CarbineFire",
+		"EquipmentHeal_*": clip in [&"MedicalAid", &"MedicalAidPrototype"],
+		"EquipmentPsi_*": clip == &"PsiCast",
+	}
+	for pattern in visibility:
+		for part: Node3D in model.find_children(pattern, "Node3D", true, false):
+			part.visible = visibility[pattern]
+	for part: Node3D in model.find_children("EquipmentCarry_*", "Node3D", true, false):
+		part.visible = clip in [&"Idle", &"Walk"] or (
+			part.name.begins_with("EquipmentCarry_CoverHit_") and (cover or clip == &"Hit"))
 
 func toggle_playback() -> void:
 	var track := tracks[clips.selected]
