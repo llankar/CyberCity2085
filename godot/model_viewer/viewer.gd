@@ -23,6 +23,10 @@ var speed := OptionButton.new()
 var timeline := HSlider.new()
 var status := Label.new()
 var spin := CheckButton.new()
+var delete_button := Button.new()
+var delete_dialog := ConfirmationDialog.new()
+var model_path := ""
+var pending_delete_path := ""
 var model: Node3D
 var players: Array[AnimationPlayer] = []
 var tracks: Array[Dictionary] = []
@@ -38,6 +42,7 @@ func _ready() -> void:
 	setup_stage()
 	setup_controls()
 	setup_catalogue()
+	setup_delete()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--model="):
 			load_model(arg.trim_prefix("--model="))
@@ -101,6 +106,10 @@ func setup_controls() -> void:
 	catalogue.text = "Catalogue 3D"
 	catalogue.pressed.connect(open_catalogue)
 	row.add_child(catalogue)
+	delete_button.text = "Supprimer le GLB?"
+	delete_button.disabled = true
+	delete_button.pressed.connect(confirm_model_deletion)
+	row.add_child(delete_button)
 	clips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clips.item_selected.connect(select_clip)
 	row.add_child(clips)
@@ -218,6 +227,43 @@ func show_catalogue_model() -> void:
 		var relative := str(catalogue_list.get_item_metadata(selection[0]))
 		load_model(PreviewMaps.catalogue_root().path_join(relative))
 
+func setup_delete() -> void:
+	add_child(delete_dialog)
+	delete_dialog.title = "Supprimer le mod?le"
+	delete_dialog.ok_button_text = "Supprimer d?finitivement"
+	delete_dialog.cancel_button_text = "Annuler"
+	delete_dialog.confirmed.connect(delete_current_model)
+
+func confirm_model_deletion() -> void:
+	if model_path.is_empty():
+		return
+	pending_delete_path = model_path
+	delete_dialog.dialog_text = "Supprimer d?finitivement ce fichier ?\n%s" % pending_delete_path
+	delete_dialog.popup_centered()
+
+func delete_current_model() -> void:
+	var path := pending_delete_path
+	pending_delete_path = ""
+	if path.is_empty() or path != model_path:
+		return
+	if path.get_extension().to_lower() != "glb" or DirAccess.dir_exists_absolute(path):
+		status.text = "La suppression est r?serv?e aux fichiers GLB."
+		return
+	var result := DirAccess.remove_absolute(path)
+	if result != OK:
+		status.text = "Suppression impossible : %s (%s)." % [path.get_file(), error_string(result)]
+		return
+	remove_child(model)
+	model.queue_free()
+	model = null
+	model_path = ""
+	model_bounds = AABB()
+	players.clear()
+	tracks.clear()
+	clear_clips()
+	delete_button.disabled = true
+	status.text = "%s supprim?." % path.get_file()
+
 func load_model(path: String) -> bool:
 	var candidate := GlbLoader.load_model(path)
 	if candidate == null:
@@ -232,6 +278,8 @@ func load_model(path: String) -> bool:
 		remove_child(model)
 		model.queue_free()
 	model = candidate
+	model_path = ProjectSettings.globalize_path(path)
+	delete_button.disabled = model_path.get_extension().to_lower() != "glb"
 	add_child(model)
 	model_origin = model.position
 	model_bounds = bounds
