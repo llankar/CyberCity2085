@@ -1,4 +1,4 @@
-﻿@warning_ignore("unused_private_class_variable")
+@warning_ignore("unused_private_class_variable")
 extends RefCounted
 
 const PREVIEWS := [
@@ -8,12 +8,16 @@ const PREVIEWS := [
 	["Tunnel de maintenance", "cybercity_inner_12_maintenance_tunnel", Vector3.ZERO],
 ]
 
-static func map_path(index: int) -> String:
+static func catalogue_root() -> String:
 	var catalogue := OS.get_environment("CYBERCITY_DEV_3D_CATALOGUE")
 	if catalogue.is_empty():
 		catalogue = "E:/CyberCity2085-3d-runtime/current-catalogue"
 	elif catalogue.get_extension() == "json":
 		catalogue = catalogue.get_base_dir()
+	return catalogue
+
+static func map_path(index: int) -> String:
+	var catalogue := catalogue_root()
 	var index_file := FileAccess.open(catalogue.path_join("maps_3d.json"), FileAccess.READ)
 	if index_file == null:
 		return ""

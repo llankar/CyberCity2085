@@ -1,4 +1,4 @@
-﻿extends Node3D
+extends Node3D
 
 const GlbLoader = preload("res://glb_loader.gd")
 
@@ -13,6 +13,10 @@ var map_hint := Label.new()
 
 var camera := Camera3D.new()
 var file_dialog := FileDialog.new()
+var catalogue_dialog := ConfirmationDialog.new()
+var catalogue_filter := LineEdit.new()
+var catalogue_list := ItemList.new()
+var catalogue_paths := PackedStringArray()
 var clips := OptionButton.new()
 var play := Button.new()
 var speed := OptionButton.new()
@@ -33,6 +37,7 @@ var speeds := [0.25, 0.5, 1.0, 1.5, 2.0]
 func _ready() -> void:
 	setup_stage()
 	setup_controls()
+	setup_catalogue()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--model="):
 			load_model(arg.trim_prefix("--model="))
@@ -92,6 +97,10 @@ func setup_controls() -> void:
 	open.text = "Ouvrir un GLB"
 	open.pressed.connect(func() -> void: file_dialog.popup_centered_ratio(0.7))
 	row.add_child(open)
+	var catalogue := Button.new()
+	catalogue.text = "Catalogue 3D"
+	catalogue.pressed.connect(open_catalogue)
+	row.add_child(catalogue)
 	clips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clips.item_selected.connect(select_clip)
 	row.add_child(clips)
@@ -124,6 +133,71 @@ func setup_controls() -> void:
 	file_dialog.filters = PackedStringArray(["*.glb ; Modèles glTF binaires"])
 	file_dialog.file_selected.connect(load_model)
 	clear_clips()
+
+func setup_catalogue() -> void:
+	add_child(catalogue_dialog)
+	catalogue_dialog.title = "Catalogue 3D"
+	catalogue_dialog.ok_button_text = "Afficher"
+	catalogue_dialog.cancel_button_text = "Fermer"
+	catalogue_dialog.confirmed.connect(show_catalogue_model)
+	var content := VBoxContainer.new()
+	catalogue_dialog.add_child(content)
+	catalogue_filter.placeholder_text = "Rechercher un modèle"
+	catalogue_filter.text_changed.connect(filter_catalogue)
+	content.add_child(catalogue_filter)
+	catalogue_list.custom_minimum_size = Vector2(560, 380)
+	catalogue_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	catalogue_list.item_activated.connect(func(_index: int) -> void:
+		show_catalogue_model()
+		catalogue_dialog.hide())
+	content.add_child(catalogue_list)
+
+func open_catalogue() -> void:
+	var root := PreviewMaps.catalogue_root()
+	catalogue_paths.clear()
+	for directory in ["actors_3d", "maps_3d"]:
+		collect_catalogue_paths(root, directory)
+	catalogue_paths.sort()
+	filter_catalogue(catalogue_filter.text)
+	catalogue_dialog.popup_centered()
+	catalogue_filter.grab_focus()
+
+func collect_catalogue_paths(root: String, relative: String) -> void:
+	var directory := root.path_join(relative)
+	var entry := DirAccess.open(directory)
+	if entry == null:
+		return
+	for file in entry.get_files():
+		if file.get_extension().to_lower() == "glb":
+			catalogue_paths.append(relative.path_join(file))
+	for folder in entry.get_directories():
+		if not folder.begins_with(".") and not entry.is_link(folder):
+			collect_catalogue_paths(root, relative.path_join(folder))
+
+func filter_catalogue(query: String) -> void:
+	catalogue_list.clear()
+	var term := query.strip_edges().replace("_", " ")
+	for path in catalogue_paths:
+		if term.is_empty() or path.replace("_", " ").containsn(term):
+			var label := path.get_file().get_basename().replace("_", " ")
+			var category := path.get_base_dir().get_file()
+			if category == "equipment":
+				label += "  ·  Équipement"
+			elif category == "maps_3d":
+				label += "  ·  Décor"
+			var row := catalogue_list.add_item(label)
+			catalogue_list.set_item_metadata(row, path)
+			catalogue_list.set_item_tooltip(row, path)
+	if catalogue_list.item_count > 0:
+		catalogue_list.select(0)
+	catalogue_dialog.get_ok_button().disabled = catalogue_list.item_count == 0
+	catalogue_dialog.title = "Catalogue 3D · %d modèles" % catalogue_list.item_count
+
+func show_catalogue_model() -> void:
+	var selection := catalogue_list.get_selected_items()
+	if not selection.is_empty():
+		var relative := str(catalogue_list.get_item_metadata(selection[0]))
+		load_model(PreviewMaps.catalogue_root().path_join(relative))
 
 func load_model(path: String) -> bool:
 	var candidate := GlbLoader.load_model(path)

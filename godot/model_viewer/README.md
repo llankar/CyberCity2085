@@ -10,6 +10,12 @@ Le lanceur cherche Godot dans le PATH. Utiliser `-Godot` avec le chemin de l‚Äôe
 
 Pour tester les mouvements d‚Äôun personnage, ouvrir un GLB contenant des clips, par exemple `E:/CyberCity2085-3d-runtime/generated/phase2/support167/human.glb` sur ce poste. Choisir le clip, puis utiliser **Lecture**, **Pause**, la vitesse ou la timeline. Le soldat Tripo fourni ne contient ni squelette ni clips. Le visualiseur √©carte les tangentes de cet export √† l‚Äôimport pour laisser Godot les recalculer en m√©moire.
 
+## Parcourir le catalogue 3D
+
+Le bouton **Catalogue 3D** liste les GLB des personnages, v√©hicules,
+√©quipements et d√©cors du catalogue actif. Filtrer la liste par nom puis
+double-cliquer sur un r√©sultat. Le visualiseur affiche un GLB √† la fois.
+
 ## Validation
 
 ```powershell
@@ -244,7 +250,7 @@ passed both steps in `work/tripo-agents/short-edge-repair-retry.log`.
 - Dreadlock Rifle, Hooded Psion and Cyber Doc passed twelve native Convoy Crossing body-action checks in Godot 4.6.3. Hooded Psion also passed the PsiCast effect and idle-return test. See work/tripo-agents/squad-review-specialists. Equipped grips and final artistic acceptance remain open.
 - A temporary Dreadlock Rifle prop passed native action visibility and muzzle projection checks. Close-up review exposed fragmented donor geometry, including after an unindexed export, so the variant was not promoted. See work/tripo-agents/squad-review-specialists/dreadlock-equipped.
 - A second Dreadlock Rifle donor, the existing Rook carbine, showed fragments in close-up. The same defect was reproduced in the unmodified donor GLB during CarbineFire. Neither donor was promoted. See work/tripo-agents/squad-review-specialists/dreadlock-carbine.
-- A solid review volume isolated the Dreadlock Rifle support-hand problem. Refitting both arms reduced the measured wrist gap from roughly 201 mm to 2ñ21 mm across four samples. Godot close-ups still show finger intersection. The volume and pose remain experimental. See work/tripo-agents/squad-review-specialists/dreadlock-solid-prop.
+- A solid review volume isolated the Dreadlock Rifle support-hand problem. Refitting both arms reduced the measured wrist gap from roughly 201 mm to 2ÔøΩ21 mm across four samples. Godot close-ups still show finger intersection. The volume and pose remain experimental. See work/tripo-agents/squad-review-specialists/dreadlock-solid-prop.
 - SHA-256 checks confirmed that Street Medic, Neon Blade and Psi Doctor in the isolated catalogue match their original Tripo review outputs. Godot 4.6.3 passed twelve body action checks, the PsiCast effect for Psi Doctor and targeted First Aid for Street Medic. See work/tripo-agents/squad-review-original-tripo.
 - Neon Blade now has a cyan-blade equipped review variant based on the retained Tripo model. Godot 4.6.3 verified four Convoy Crossing actions and melee-only blade visibility. Six close-ups expose a grip near the pommel that still needs refinement. See work/tripo-agents/squad-review-original-tripo/neon-equipped.
 - Neon Blade grip placement was adjusted using the lit blade faces to disambiguate its axis. The updated variant passed four native actions and produced eighteen close-ups over the full melee clip. Recovery clearance still needs refinement. See work/tripo-agents/squad-review-original-tripo/neon-equipped/centered/corrected.
@@ -1132,7 +1138,7 @@ The 30 canonical agent candidates passed Godot 4.8 native import and the existin
 
 A topology pass removed 37 degenerate triangles from the Magenta Pistol, Trench Sniper, Hooded Infiltrator, Holo Hacker, Blue Mohawk Scout, Ronin Duelist and Silver Pistol review candidates. The original buffer data and all non-index primitive references were preserved. A second cleanup pass found no remaining degenerate skinned triangles under the same test. Godot 4.8 passed 84 clips and 1,428 sampled poses. Evidence is under work/tripo-agents/reference-audit/agent-degenerate-repair. Seams and tactical-scale review remain open.
 
-Convoy Crossing captured Walk, CoverStudy, Shoot and Melee for the seven repaired agents and their seven baselines. All four capture logs reached the native squad silhouette marker and the 28 paired actor crops had a maximum mean absolute RGB difference of 0.009141 on the 0ñ255 scale. The shell sessions reported exit status 1 despite producing all capture markers. See work/tripo-agents/reference-audit/agent-degenerate-repair for the captures and comparison. Close-up seam and grip checks remain open.
+Convoy Crossing captured Walk, CoverStudy, Shoot and Melee for the seven repaired agents and their seven baselines. All four capture logs reached the native squad silhouette marker and the 28 paired actor crops had a maximum mean absolute RGB difference of 0.009141 on the 0ÔøΩ255 scale. The shell sessions reported exit status 1 despite producing all capture markers. See work/tripo-agents/reference-audit/agent-degenerate-repair for the captures and comparison. Close-up seam and grip checks remain open.
 
 The Heavy armor review candidate has two unmeshed native mounts on the right forearm and shoulder. Godot 4.8 matched both attachments to their animated joints over 102 samples and passed all 12 clips. The candidate and logs are under work/tripo-agents/power-armor-references/power_armor_heavy/tripo-p1/socket-candidate. Visible props and their fitted offsets remain open.
 
@@ -1148,49 +1154,49 @@ The exact M29 animated GLB loaded in Convoy Crossing. Godot 4.8 returned exit co
 
 Arcade M31, M35 and M39 passed Blender topology and native Godot import after local source-mesh repairs. M34, M37 and M38 need further work at their remaining topology defects. Evidence is under the corresponding human-reference-audit directories and m31-m39-topology-review.
 
-M34, M37 and M38 passed Blender topology and native Godot import after repairing intersecting boundary loops. Godot rendered 18 static views of the six repaired Arcade meshes in the M31ñM39 batch. The visual review and native checks are in m31-m39-topology-review. Textures and rigs remain open.
+M34, M37 and M38 passed Blender topology and native Godot import after repairing intersecting boundary loops. Godot rendered 18 static views of the six repaired Arcade meshes in the M31ÔøΩM39 batch. The visual review and native checks are in m31-m39-topology-review. Textures and rigs remain open.
 
-The six repaired M31ñM39 agents have untextured rig candidates. Blender verified all six animated GLBs after export, and Godot 4.8 passed 72 clips and 1,224 sampled poses. The joint placement starts from M28 and still needs visual fitting, especially where bone heat used nearest-weight fallback. Evidence is under m31-m39-topology-review.
+The six repaired M31ÔøΩM39 agents have untextured rig candidates. Blender verified all six animated GLBs after export, and Godot 4.8 passed 72 clips and 1,224 sampled poses. The joint placement starts from M28 and still needs visual fitting, especially where bone heat used nearest-weight fallback. Evidence is under m31-m39-topology-review.
 
-M31, M34 and M35 now have front-and-back atlases, weighted rigs and animated GLB candidates. Godot 4.8 passed 36 clips, 612 sampled poses and nine captures. The M31ñM39 review directory contains the comparison sheet. Tactical motion and equipment validation remain open.
+M31, M34 and M35 now have front-and-back atlases, weighted rigs and animated GLB candidates. Godot 4.8 passed 36 clips, 612 sampled poses and nine captures. The M31ÔøΩM39 review directory contains the comparison sheet. Tactical motion and equipment validation remain open.
 
-The six M31ñM39 agents now have textured animation candidates. A visual defect on M39 led to reassignment of 301 vest vertices to nearby torso weights. The corrected candidate passed visual capture. The six exact review candidates passed Blender topology and Godot 4.8 cycle validation (72 clips and 1,224 poses). Tactical and equipment review remain open.
+The six M31ÔøΩM39 agents now have textured animation candidates. A visual defect on M39 led to reassignment of 301 vest vertices to nearby torso weights. The corrected candidate passed visual capture. The six exact review candidates passed Blender topology and Godot 4.8 cycle validation (72 clips and 1,224 poses). Tactical and equipment review remain open.
 
-Convoy Crossing loaded all six exact textured M31ñM39 candidates. Both Godot 4.8 runs exited successfully and captured 24 tactical animation poses. The reviewed M39 frames show no detached vest fragments. Equipment and resolved combat action tests remain open.
+Convoy Crossing loaded all six exact textured M31ÔøΩM39 candidates. Both Godot 4.8 runs exited successfully and captured 24 tactical animation poses. The reviewed M39 frames show no detached vest fragments. Equipment and resolved combat action tests remain open.
 
 The equipped M29 candidate passed Blender topology, 12 Godot animation cycles and three native Convoy Crossing action cases. The drawn prop was visible in Shoot and hidden in Walk and Melee. The muzzle projection matched the game effect. The sampled magazine contact audit still found finger intersections, so grip fitting remains open.
 
 A 125-offset sweep for M29 found no placement that eliminated all sampled right-hand intersections under the support-hand constraint. An offset trial lowered maximum sampled penetration to 0.55 mm on the right and 0.29 mm on the left, while increasing average finger gaps. It passed 12 animation cycles and the native Convoy Crossing fire check. Finger fitting remains open.
 
-The six M31ñM39 equipped candidates passed Blender topology and Godot checks covering 72 clips and 18 resolved Convoy Crossing cases. All six showed the drawn prop during Shoot and hid it during Walk and Melee. Finger contact needs further fitting, especially on M37. See the equipped-candidates evidence directory.
+The six M31ÔøΩM39 equipped candidates passed Blender topology and Godot checks covering 72 clips and 18 resolved Convoy Crossing cases. All six showed the drawn prop during Shoot and hid it during Walk and Melee. Finger contact needs further fitting, especially on M37. See the equipped-candidates evidence directory.
 
 M34, M35 and M37 grip trials reduced sampled intersections and passed three native Convoy Crossing fire checks. Support-hand and finger fitting remain open. In a separate Arcade mesh batch, M41, M43, M44, M46, M47, M48 and M49 passed Blender topology and native Godot import after local repairs.
 
-The seven repaired M41ñM49 agents passed 84 clips and 1,428 sampled poses on their draft rigs. M41, M43 and M44 now also have textured animated candidates, verified through Blender topology, 36 Godot clips and nine static captures. M47 and M48 require particular attention during visual skinning review because of the larger nearest-weight fallback groups.
+The seven repaired M41ÔøΩM49 agents passed 84 clips and 1,428 sampled poses on their draft rigs. M41, M43 and M44 now also have textured animated candidates, verified through Blender topology, 36 Godot clips and nine static captures. M47 and M48 require particular attention during visual skinning review because of the larger nearest-weight fallback groups.
 
-M46 through M49 now have projected front and rear atlases and animated GLB candidates. All seven textured M41ñM49 candidates passed Blender topology and Godot 4.8 validation of 84 clips and 1,428 poses. The M46/M49 review frames show small detached fragments that need component-weight review.
+M46 through M49 now have projected front and rear atlases and animated GLB candidates. All seven textured M41ÔøΩM49 candidates passed Blender topology and Godot 4.8 validation of 84 clips and 1,428 poses. The M46/M49 review frames show small detached fragments that need component-weight review.
 
 M46 and M49 received targeted weight fixes on disconnected garment components. The detached fragments are absent in the compared front views. Blender verified both corrected GLBs and Godot 4.8 passed 24 clips and 408 sampled poses. Tactical and equipment review remain open.
 
-The seven equipped M41ñM49 GLBs passed Blender topology and Godot tests of 84 clips and 21 resolved Convoy Crossing cases. Finger contact remains open. M50 and eight early Arcade female mesh candidates also passed local topology and native static import checks. Evidence is under the m41-m49-topology-review and m50-f09-topology-review directories.
+The seven equipped M41ÔøΩM49 GLBs passed Blender topology and Godot tests of 84 clips and 21 resolved Convoy Crossing cases. Finger contact remains open. M50 and eight early Arcade female mesh candidates also passed local topology and native static import checks. Evidence is under the m41-m49-topology-review and m50-f09-topology-review directories.
 
 M50 and eight early Arcade female candidates passed 108 clips and 1,836 sampled poses on their draft rigs. The batch fit elbow and wrist anchors from local A-pose mesh sections. F09 required hair, eyewear and waist component reweighting, with the corrected candidate passing 12 clips and three visual checks. Textures and tactical review remain open.
 
-M50 and F01ñF03 have animated GLBs with projected front and rear atlases. Blender verified all four textured exports, and Godot 4.8 passed 48 clips and 816 sampled poses. Twelve views were rendered for the material review. Equipment and tactical review remain open.
+M50 and F01ÔøΩF03 have animated GLBs with projected front and rear atlases. Blender verified all four textured exports, and Godot 4.8 passed 48 clips and 816 sampled poses. Twelve views were rendered for the material review. Equipment and tactical review remain open.
 
-The M50ñF09 batch now has nine textured animated GLBs. Blender verified all nine exports and Godot 4.8 passed 108 clips and 1,836 sampled poses. F09 retains the hair, eyewear and waist weight fix after UV seam splitting. Equipment and tactical review remain open.
+The M50ÔøΩF09 batch now has nine textured animated GLBs. Blender verified all nine exports and Godot 4.8 passed 108 clips and 1,836 sampled poses. F09 retains the hair, eyewear and waist weight fix after UV seam splitting. Equipment and tactical review remain open.
 
-The F03 garment-weight fix removed the lateral strand in the compared poses. Nine M50ñF09 equipped candidates passed Blender topology, 108 Godot clips and nine native fire cases. Walk, melee and grip review remain open for these exact candidates. A further nine F10ñF19 sources passed local topology and static native import.
+The F03 garment-weight fix removed the lateral strand in the compared poses. Nine M50ÔøΩF09 equipped candidates passed Blender topology, 108 Godot clips and nine native fire cases. Walk, melee and grip review remain open for these exact candidates. A further nine F10ÔøΩF19 sources passed local topology and static native import.
 
-Nine M50ñF09 equipped candidates passed 18 resolved Walk and Melee cases, completing 27 native action cases alongside the earlier fire checks. The F10ñF19 mesh batch passed 108 clips on draft rigs. F10, F11, F13 and F14 also passed Blender topology and Godot checks with their front and rear atlases embedded.
+Nine M50ÔøΩF09 equipped candidates passed 18 resolved Walk and Melee cases, completing 27 native action cases alongside the earlier fire checks. The F10ÔøΩF19 mesh batch passed 108 clips on draft rigs. F10, F11, F13 and F14 also passed Blender topology and Godot checks with their front and rear atlases embedded.
 
-All nine F10ñF19 review models now have textured animated GLBs that pass Blender topology and Godot cycle checks. The five F15ñF19 models have a fifteen-view inspection set. The nine equipped variants also passed 108 clips and 1,836 poses, with mission and grip tests still open.
+All nine F10ÔøΩF19 review models now have textured animated GLBs that pass Blender topology and Godot cycle checks. The five F15ÔøΩF19 models have a fifteen-view inspection set. The nine equipped variants also passed 108 clips and 1,836 poses, with mission and grip tests still open.
 
-The nine equipped F10ñF19 candidates passed Blender topology and 27 native Convoy Crossing action cases. The equipped pieces were visible during fire and hidden during walk and melee. Sampled right-hand grip intersections reached 3.18 mm on F14 and 3.17 mm on F19. Grip adjustment and final artistic review remain open.
+The nine equipped F10ÔøΩF19 candidates passed Blender topology and 27 native Convoy Crossing action cases. The equipped pieces were visible during fire and hidden during walk and melee. Sampled right-hand grip intersections reached 3.18 mm on F14 and 3.17 mm on F19. Grip adjustment and final artistic review remain open.
 
-Five F20ñF29 sources (F22, F23, F26, F27 and F29) now have closed meshes of 4,826 to 5,172 triangles. All five passed Blender topology and static Godot import. Textures, rigging and mission review remain open.
+Five F20ÔøΩF29 sources (F22, F23, F26, F27 and F29) now have closed meshes of 4,826 to 5,172 triangles. All five passed Blender topology and static Godot import. Textures, rigging and mission review remain open.
 
-The five F20ñF29 retopology candidates have draft rigs. Godot 4.8 passed 60 clips and 1,020 sampled poses. A fifteen-frame Walk, Shoot and Melee review exposed detached fragments on F27 and F29. Component weighting, textures and mission checks remain open.
+The five F20ÔøΩF29 retopology candidates have draft rigs. Godot 4.8 passed 60 clips and 1,020 sampled poses. A fifteen-frame Walk, Shoot and Melee review exposed detached fragments on F27 and F29. Component weighting, textures and mission checks remain open.
 
 F27 and F29 received component weight corrections on 262 and 427 vertices. The compared Walk, Shoot and Melee frames show the previously detached fragments in place. All five review GLBs passed Blender topology and 60 Godot clips across 1,020 poses. Texture and mission review remain open.
 
@@ -1200,25 +1206,25 @@ F26 had two large boundary loops across the head before fan closure. Weight and 
 
 F22, F23, F26, F27 and F29 passed 15 native Convoy Crossing action cases with their mounted equipment. The five exact GLBs passed Blender topology and 60 Godot clips across 1,020 poses. The right-hand grip review logged intersections up to 2.37 mm on F27 and 2.20 mm on F23. Grip and artistic review remain open.
 
-Six F30ñF39 candidates passed local topology, static native import and draft rig checks. Godot 4.8 sampled 72 clips and 1,224 poses. The 18-frame review flagged protruding hair strands on F37 and F38. Hair weights, textures and mission checks remain open.
+Six F30ÔøΩF39 candidates passed local topology, static native import and draft rig checks. Godot 4.8 sampled 72 clips and 1,224 poses. The 18-frame review flagged protruding hair strands on F37 and F38. Hair weights, textures and mission checks remain open.
 
 F37 and F38 received head-component weight corrections on 637 and 650 vertices. The compared action frames show less frontal strand extension and no rear projection in the reviewed F38 fire pose. All six review GLBs passed Blender topology and 72 Godot clips across 1,224 poses. Textures and tactical review remain open.
 
 F31, F34, F35, F37, F38 and F39 have animated GLBs with dedicated front and rear textures. All six passed Blender topology and 72 Godot clips across 1,224 poses. The 18-view review flagged visible hair projection seams. Equipment and tactical review remain open.
 
-The six equipped F31ñF39 candidates passed Blender topology, 72 Godot clips across 1,224 poses, and 18 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F37, at 1.14 mm on the right and 0.39 mm on the left. Grip and artistic review remain open.
+The six equipped F31ÔøΩF39 candidates passed Blender topology, 72 Godot clips across 1,224 poses, and 18 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F37, at 1.14 mm on the right and 0.39 mm on the left. Grip and artistic review remain open.
 
-Nine F40ñF50 candidates passed local topology, static Godot import and draft rig checks. Godot 4.8 tested 108 clips across 1,836 sampled poses. The 27-frame review flagged protruding fragments on F46 and F49. Component weighting, textures and tactical review remain open.
+Nine F40ÔøΩF50 candidates passed local topology, static Godot import and draft rig checks. Godot 4.8 tested 108 clips across 1,836 sampled poses. The 27-frame review flagged protruding fragments on F46 and F49. Component weighting, textures and tactical review remain open.
 
 F46 and F49 received component weight corrections on 493 and 570 vertices. The compared poses show reduced protrusions, with fragments still visible around the F49 legs. All nine review GLBs passed Blender topology and 108 Godot clips across 1,836 poses.
 
 F49 now transfers garment weights from the adjacent trouser surface to 209 vertices. The leg pieces follow the trousers in the compared Walk, Shoot and Melee frames. The exact F49 GLB passed Blender topology and the nine-model set passed 108 Godot clips across 1,836 poses.
 
-Nine F40ñF50 review models have animated GLBs with dedicated front and rear textures. All nine passed Blender topology and Godot 4.8 cycle checks across 108 clips and 1,836 poses. The 27-view review revealed a projection artifact on F47 hair. Equipment and tactical review remain open.
+Nine F40ÔøΩF50 review models have animated GLBs with dedicated front and rear textures. All nine passed Blender topology and Godot 4.8 cycle checks across 108 clips and 1,836 poses. The 27-view review revealed a projection artifact on F47 hair. Equipment and tactical review remain open.
 
 F47 now projects the rear atlas onto 166 additional hair triangles. The duplicate face pattern disappears from the ponytail in the compared close-up. The exact nine-model set passed Blender topology and 108 Godot clips across 1,836 poses. Equipment and tactical review remain open.
 
-The nine equipped F40ñF50 candidates passed Blender topology, 108 Godot clips across 1,836 poses, and 27 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F41, at 4.50 mm on the right and 0.43 mm on the left. Grip and artistic review remain open.
+The nine equipped F40ÔøΩF50 candidates passed Blender topology, 108 Godot clips across 1,836 poses, and 27 native Convoy Crossing actions. The grip audit found the largest sampled intersections on F41, at 4.50 mm on the right and 0.43 mm on the left. Grip and artistic review remain open.
 
 The 27 textured Tripo sources were matched to their canonical candidates by SHA-256 and staged under their Arcade IDs. All 27 passed native import and 324 Godot clips across 5,508 poses. Blender passed seven candidates under the closed-mesh audit and flagged twenty with body or accessory defects. The original Tripo lineage is recorded under work/tripo-arcade-portraits/textured-lineage-review.
 
@@ -1556,7 +1562,7 @@ Convoy Crossing, trois exports agents a empreintes connues. Psi Doctor : effet p
 
 Street Medic F21 repare, SHA256 75F557805F3C33BA08A49AF294A6B9FD2303C4ABE83EF94436F5E0CFB52E04EF. Convoy Crossing dans Godot 4.8, NATIVE_FIRST_AID_TARGET_PASS et sortie 0. First Aid cible le bon allie, rend 1 PV jusqu au maximum, retire le saignement et coute 1 PA. Le clip natif MedicalAid est selectionne et l effet va du soigneur au patient. Preuves work/agent-map-review/street-first-aid/{hash.txt,handoff.json,result.log,first-aid-target.png,first-aid-pulse.png}. Prise du kit sur la duree non verifiee.
 
-Revue des prises sur les GLB reparÈs F20 et F21. Godot 4.8 capture neuf instants par clip de 0 a 100 pour cent, deux angles par instant, 36 vues au total, deux codes 0. La garde de Neon Blade reste au niveau de la main sur les vues lisibles; le kit de Street Medic suit la main et le pan du manteau masque partiellement le kit au debut et a la fin. Les vues echantillonnees ne mesurent pas la penetration des doigts ni du manteau. Preuves work/agent-map-review/full-grips/{Melee-sheet.jpg,MedicalAid-sheet.jpg,*-result.log}.
+Revue des prises sur les GLB reparÔøΩs F20 et F21. Godot 4.8 capture neuf instants par clip de 0 a 100 pour cent, deux angles par instant, 36 vues au total, deux codes 0. La garde de Neon Blade reste au niveau de la main sur les vues lisibles; le kit de Street Medic suit la main et le pan du manteau masque partiellement le kit au debut et a la fin. Les vues echantillonnees ne mesurent pas la penetration des doigts ni du manteau. Preuves work/agent-map-review/full-grips/{Melee-sheet.jpg,MedicalAid-sheet.jpg,*-result.log}.
 
 Street Medic F21 exact, MedicalAid. Audit aretes du maillage MedicalPack201_medical_box contre triangles du corps deforme, neuf poses. Hors triangles a poids majoritaire de main : 285 croisements au depart, 4 a 12,5 %, zero aux cinq poses entre 25 et 75 %, 270 a 87,5 % et 285 a la fin. Les autres pieces du kit ne sont pas couvertes. Le probe Neon Blade sur une seule primitive du sabre rapporte des contacts mais ne distingue pas la lame de la poignee. Preuves work/agent-map-review/full-grips/{medical-regions.log,melee-clearance.log,audit-regions.py}.
 
@@ -1748,7 +1754,7 @@ Arcade M40 : rotation locale du pouce gauche pendant Melee, guidee par la geomet
 
 Arcade M32 : correction ciblee de cinq doigts sur Melee. Audit poignee par doigt : annulaire et auriculaire gauches et annulaire droit passent de 9/9 a 0/9 poses avec croisements; index gauche et auriculaire droit restent touches sur 9/9. Deux lames sans croisement avec le corps sur 101 poses et sans croisement l'une avec l'autre sur 101 poses. Godot code 0 : 7 degats/1 PA et retour Idle, captures des deux mains. Candidat hors catalogue. Preuves work/agent-map-review/special-actions-26/{fit-digit.py,regions.log,blades.log,pair.log,engine.log,Left,Right}.
 
-Arcade M32 : second essai phalanges index gauche et auriculaire droit, croisements poignee encore 9/9 pour chacun; auriculaire 333 -> 324 croisements cumulÈs sur 9 poses, index 342 inchange. Deux katanas portes en parallele sur Spine2, acces port visible Idle et Walk, masque pendant Melee puis restaure au repos. Audit corps : 0/101 repos et 0/101 marche pour chaque katana; pas de croisement entre eux dans leur repere rigide commun. Godot code 0, Katana Slash 7 degats/1 PA et retour Idle. Gros plan du port inspecte, fourreaux et prises ouverts. Candidat hors catalogue. Preuves work/agent-map-review/special-actions-27/{fit-segment.py,regions.log,fit-carry.py,carry-dense.log,carry-pair.log,engine.log,Walk-back-1.png}.
+Arcade M32 : second essai phalanges index gauche et auriculaire droit, croisements poignee encore 9/9 pour chacun; auriculaire 333 -> 324 croisements cumulÔøΩs sur 9 poses, index 342 inchange. Deux katanas portes en parallele sur Spine2, acces port visible Idle et Walk, masque pendant Melee puis restaure au repos. Audit corps : 0/101 repos et 0/101 marche pour chaque katana; pas de croisement entre eux dans leur repere rigide commun. Godot code 0, Katana Slash 7 degats/1 PA et retour Idle. Gros plan du port inspecte, fourreaux et prises ouverts. Candidat hors catalogue. Preuves work/agent-map-review/special-actions-27/{fit-segment.py,regions.log,fit-carry.py,carry-dense.log,carry-pair.log,engine.log,Walk-back-1.png}.
 
 Arcade M40 : katana port√© en fourreau dorsal sur Spine2. Enveloppe de lame v√©rifi√©e √† la g√©n√©ration. Audit g√©om√©trique : 0/101 poses avec croisement sur chacune des deux parties, en Idle comme en Walk. Convoy dans Godot : port visible, masqu√© pendant Melee, restaur√© au retour Idle, 7 d√©g√¢ts pour 1 PA. Le VTOL utilise le sprite de secours dans cette fixture. Capture de dos inspect√©e, fixation du fourreau et prise en main √† revoir √† distance de jeu avant promotion. Preuves work/agent-map-review/special-actions-28/{fit-scabbard.py,audit-carry.py,carry-dense.log,melee-carry.gd,engine.log,Walk-back-1.png}.
 
