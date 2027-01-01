@@ -112,6 +112,7 @@ const ARCADE_ARMOR_WALK_TUNING := {
 	"arcade_tripo_power_armor_18": [1.31, true],
 	"arcade_tripo_power_armor_22": [1.37, true],
 }
+const RETIRED_ACTOR_MODELS = preload("res://scripts/retired_actor_models.json").data
 const TRIPO_STORY_MODELS := {
 	"rook": ["agent_samurai", "arcade_tripo_agent_male_14"],
 	"oracle": ["agent_psi", "arcade_tripo_agent_male_16"],
@@ -820,6 +821,10 @@ func _sync_environment_actors(tokens: Dictionary, active_key: String, sample_key
 			var visual_key := str(token.visual_key)
 			var declared_key := str(token.unit_data.get("visual_asset", ""))
 			if key.begins_with("p") and not token.is_enemy:
+				var replacement := str(RETIRED_ACTOR_MODELS.get(declared_key if not declared_key.is_empty() else visual_key, ""))
+				if not replacement.is_empty() and _load_actor_scene("individual/" + replacement) != null:
+					declared_key = replacement
+
 				var profile := str(token.unit_data.get("studio_profile", ""))
 				var story_models: Array = TRIPO_STORY_MODELS.get(profile, [])
 				if not story_models.is_empty() and declared_key == story_models[0]:

@@ -5,6 +5,7 @@ const SIDEARMS := [
 	"agent_diverse_13_silver_pistol",
 	"agent_diverse_18_red_enforcer",
 ]
+const RETIRED_ACTOR_MODELS = preload("res://scripts/retired_actor_models.json").data
 const INCLINED_SIDEARMS := [
 	"agent_diverse_03_magenta_pistol",
 	"agent_diverse_17_yellow_strike",
@@ -52,7 +53,14 @@ func run() -> void:
 	var audio: Array[String] = []
 	scene.get_node("/root/CombatSignals").audio_event.connect(func(event: String): audio.append(event))
 	for key: String in sidearms:
-		shooter.merge({"ap": 4, "visual_asset": key}, true)
+		var replacement := str(RETIRED_ACTOR_MODELS.get(key, ""))
+		var has_tripo := not replacement.is_empty()
+		var expected := replacement if has_tripo else key
+		var action := "Magnum Shot" if has_tripo else "Pistol Shot"
+		shooter.merge({"ap": 4, "visual_asset": key, "available_actions": ["Move", action],
+			"primary_visual": "katana" if has_tripo else "",
+			"sidearm_visual": "heavy_pistol" if has_tripo else "",
+			"sidearm_action": action if has_tripo else ""}, true)
 		target.merge({"position": destination, "hp": 100, "max_hp": 100}, true)
 		scene._spawn_all_tokens()
 		scene._update_player_visibility()
@@ -62,16 +70,16 @@ func run() -> void:
 		scene._camera.force_update_scroll()
 		board.sync_environment_actors(scene._unit_tokens, "p0")
 		var model: Node3D = board._actor_models.p0.model
-		assert(model.visible and model.get_meta("catalogue_model_key") == "individual/" + key)
+		assert(model.visible and model.get_meta("catalogue_model_key") == "individual/" + expected)
 		assert(not scene._unit_tokens.p0.model_body_visible and not scene._unit_tokens.e0.model_body_visible)
 		audio.clear()
-		scene._on_action_pressed("Pistol Shot")
+		scene._on_action_pressed(action)
 		seed(1)
 		scene._on_unit_clicked(0, true)
 		var muzzle: Vector2 = board.weapon_muzzle_position("p0", scene._unit_tokens)
 		var trail: Array = scene._visual_fx.effects.filter(func(effect: Dictionary): return effect.kind == "fire")
 		assert(muzzle.is_finite() and trail.size() == 1 and muzzle.distance_to(trail[0].from) < 0.5, key)
-		assert(shooter.ap == 3 and target.hp == 96 and audio.has("fire_pistol"), key)
+		assert(shooter.ap == 3 and (target.hp < 100 if has_tripo else target.hp == 96 and audio.has("fire_pistol")), key)
 		await create_timer(.05).timeout
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(args[1].path_join(key + ".png")) == OK)

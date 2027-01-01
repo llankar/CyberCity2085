@@ -311,19 +311,19 @@ STUDIO_PORTRAITS = {
 }
 _ROLE_TACTICAL_APPEARANCES = {
     "samurai": (
-        "agent_diverse_01_neon_blade", "agent_diverse_10_ronin_duelist",
-        "agent_diverse_14_armored_vanguard", "agent_diverse_21_twin_blade_adept",
-        "agent_diverse_25_redline_runner",
+        "arcade_tripo_agent_diverse_01_neon_blade", "arcade_tripo_agent_diverse_10_ronin_duelist",
+        "arcade_tripo_agent_diverse_14_armored_vanguard", "arcade_tripo_agent_diverse_21_twin_blade_adept",
+        "arcade_tripo_agent_diverse_25_redline_runner",
     ),
     "sniper": (
-        "agent_diverse_04_trench_sniper", "agent_diverse_11_rail_sniper",
-        "agent_diverse_02_longcoat_gunner", "agent_diverse_23_dreadlock_rifle",
+        "agent_diverse_04_trench_sniper", "arcade_tripo_agent_diverse_11_rail_sniper",
+        "arcade_tripo_agent_diverse_02_longcoat_gunner", "arcade_tripo_agent_diverse_23_dreadlock_rifle",
     ),
     "psi": (
-        "agent_diverse_05_psi_doctor", "agent_diverse_08_holo_hacker",
-        "agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion",
+        "arcade_tripo_agent_diverse_05_psi_doctor", "arcade_tripo_agent_diverse_08_holo_hacker",
+        "arcade_tripo_agent_diverse_12_violet_fixer", "agent_diverse_24_hooded_psion",
     ),
-    "medic": ("agent_diverse_06_street_medic", "agent_diverse_15_chrome_medic", "agent_diverse_20_cyber_doc"),
+    "medic": ("arcade_tripo_agent_diverse_06_street_medic", "arcade_tripo_agent_diverse_15_chrome_medic", "agent_diverse_20_cyber_doc"),
     "robot": ("robot_recruit_assault", "robot_recruit_sentinel", "robot_combat"),
 }
 

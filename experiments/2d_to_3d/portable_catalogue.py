@@ -248,13 +248,19 @@ def portable_catalogue():
     return maps, assets
 
 
+def retired_actor_models():
+    aliases = Path(__file__).resolve().parents[2] / "godot/combat_missions_ui/scripts/retired_actor_models.json"
+    return json.loads(aliases.read_text(encoding="utf-8"))
+
+
 def portable_actor_exports():
     root = LAB / "generated/phase2"
     individual = root.parents[1] / "current-catalogue/actors_3d/individual"
+    retired = retired_actor_models()
     return {
         **{f"{kind}.glb": (root / source).resolve(strict=True) for kind, source in ACTOR_EXPORTS.items()},
         **{f"individual/{key}.glb": (individual / f"{key}.glb").resolve(strict=True)
-           for key in RELEASE_ACTOR_IDS},
+           for key in RELEASE_ACTOR_IDS if key not in retired},
         **{f"equipment/{key}.glb": (individual.parent / "equipment" / f"{key}.glb").resolve(strict=True)
            for key in ("katana", "sniper_rifle", "arc_caster", "heavy_pistol", "shock_pistol")},
     }
@@ -264,10 +270,11 @@ def actor_coverage(expected_ids, exports):
     """List exact production coverage separately from local model availability."""
     local = LAB / "current-catalogue/actors_3d/individual"
     coverage = {}
+    retired = retired_actor_models()
     for key in sorted(expected_ids):
-        destination = f"individual/{key}.glb"
+        destination = f"individual/{retired.get(key, key)}.glb"
         released = destination in exports
-        path = exports.get(destination, local / f"{key}.glb")
+        path = exports.get(destination, local / f"{retired.get(key, key)}.glb")
         model = {}
         if path.is_file():
             with path.open("rb") as stream:
