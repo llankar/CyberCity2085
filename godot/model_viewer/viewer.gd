@@ -162,14 +162,17 @@ func setup_catalogue() -> void:
 	content.add_child(catalogue_list)
 
 func open_catalogue() -> void:
+	refresh_catalogue()
+	catalogue_dialog.popup_centered()
+	catalogue_filter.grab_focus()
+
+func refresh_catalogue() -> void:
 	var root := PreviewMaps.catalogue_root()
 	catalogue_paths.clear()
 	for directory in ["actors_3d", "maps_3d"]:
 		collect_catalogue_paths(root, directory)
 	catalogue_paths.sort()
 	filter_catalogue(catalogue_filter.text)
-	catalogue_dialog.popup_centered()
-	catalogue_filter.grab_focus()
 
 func collect_catalogue_paths(root: String, relative: String) -> void:
 	var directory := root.path_join(relative)
@@ -263,6 +266,7 @@ func delete_current_model() -> void:
 	tracks.clear()
 	clear_clips()
 	delete_button.disabled = true
+	refresh_catalogue()
 	status.text = "%s supprimé." % path.get_file()
 
 func load_model(path: String) -> bool:
