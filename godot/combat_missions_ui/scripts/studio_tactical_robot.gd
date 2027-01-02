@@ -290,17 +290,34 @@ func walk(phase: float) -> void:
 		for key: String in snapshot:
 			var start: Transform3D = snapshot[key]
 			parts[key].transform = start.interpolate_with(parts[key].transform,mix_weight)
-	var cycle := float(get_parent().get_meta("walk_cycle_distance",1.0))
-	for side: String in ["L","R"]:
+	var actor := get_parent() as Node3D
+	var cycle := float(actor.get_meta("walk_cycle_distance",1.0))
+	# Distance is accumulated in battlefield tiles. The catalogue scales
+	# the donor skeleton, so the model's nominal scale alone is insufficient.
+	var stride_scale := SCALE if arrival else (actor.global_basis.inverse()*studio_model.global_basis).z.length()
+	var goals := {
+		"L": stance.first_step(phase,1.0,cycle/stride_scale,.15,.064,.15),
+		"R": stance.first_step(phase,-1.0,cycle/stride_scale,.15,.064,.15),
+	}
+	const REACH := .376 + .36
+	var drop := 0.0
+	for side: String in goals:
+		var offset: Vector3 = studio_model.to_local(parts["Thigh"+side].global_position) - goals[side]
+		var max_height := sqrt(maxf(0.0, REACH * REACH - offset.x * offset.x - offset.z * offset.z))
+		drop = maxf(drop, offset.y - max_height)
+	parts.Pelvis.position.y -= drop
+	parts.Chassis.position.y -= drop
+	for side: String in goals:
 		var sign_x := 1.0 if side == "L" else -1.0
-		var goal := stance.first_step(phase,sign_x,cycle/SCALE,.15,.064,.15)
-		var hip: Vector3 = parts.Pelvis.position + parts["Thigh"+side].position
+		var goal: Vector3 = goals[side]
+		var hip := studio_model.to_local(parts["Thigh"+side].global_position)
 		var axis := goal-hip
 		var knee := Legs.knee_at(axis,.376,.36,sign_x)
 		var frame := source.global_basis*SCALE
 		parts["Thigh"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,knee.normalized()))
 		parts["Shin"+side].global_basis = frame*Basis(Quaternion(Vector3.DOWN,(axis-knee).normalized()))
 		parts["Foot"+side].global_basis = frame*stance.foot_frame(sign_x)
+
 
 func _process(delta: float) -> void:
 	sync_pose(delta)

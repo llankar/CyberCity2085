@@ -108,6 +108,11 @@ def test_staged_studio_handoff(monkeypatch, tmp_path, interactive):
         assert [agent["studio_profile"] for agent in data["squad"]] == [
             "rook", "longshot", "oracle", "null", "wraith-7",
         ]
+        if not interactive:
+            # The headless verifier inspects the StudioCarry driver.
+            # The GPU run retains the campaign handoff and Tripo routing.
+            for agent in data["squad"]:
+                agent["visual_asset"] = "robot_combat" if agent["studio_profile"] == "wraith-7" else ""
         data["audio"] = {"enabled": False}
         handoff.write_text(json.dumps(data), encoding="utf-8")
         log_file = stage / "godot.log"
