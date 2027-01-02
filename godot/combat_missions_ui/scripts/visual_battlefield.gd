@@ -1338,6 +1338,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			if body.find_child("BikeScoutMounted", true, false) == null:
 				actor.set_meta("facing_offset", -PI * 0.5)
 		var tread_profile: Vector3 = {
+			"vehicle_terrestrial_civil_06_utility_crawler": Vector3(0.55, 0.095, 6),
 			"vehicle_terrestrial_military_07_drone_command_halftrack": Vector3(0.62, 0.052, 7),
 			"vehicle_terrestrial_military_08_mine_clearer": Vector3(0.63, 0.078, 6),
 		}.get(visual_key, Vector3.ZERO)
@@ -1353,6 +1354,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 			tread_player.pause()
 			tread_player.seek(0.0, true)
 			actor.set_meta("tread_player", tread_player)
+			actor.set_meta("facing_offset", -PI * 0.5)
 			# The Blender loop advances a whole number of the 36 shoe pitches.
 			actor.set_meta("tread_cycle_distance",
 				model_scale * 2.0 * (tread_profile.x + PI * tread_profile.y) * tread_profile.z / 36.0)

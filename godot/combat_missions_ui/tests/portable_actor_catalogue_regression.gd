@@ -169,7 +169,8 @@ func check_vehicle(field, actor: Node3D, player: AnimationPlayer, key: String) -
 			field._update_actor_clip(actor, "move", true)
 			return player.current_animation == "Walk"
 		return true
-	if key in TRACKED_SCANNERS:
+	if key in TRACKED_SCANNERS or (key == "vehicle_terrestrial_civil_06_utility_crawler"
+			and actor.has_meta("tread_player")):
 		var treads := actor.get_meta("tread_player", null) as AnimationPlayer
 		if treads == null or player.current_animation != "Idle":
 			return false
