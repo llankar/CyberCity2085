@@ -725,6 +725,27 @@ func _environment_point_to_world(point: Vector3) -> Vector2:
 		_environment_uvs[3] - _environment_uvs[0], _environment_uvs[0])
 	return uv_to_world(projection.affine_inverse() * pixel)
 
+func psi_origin_position(key: String) -> Vector2:
+	var actor: Node3D = _actor_models.get(key, {}).get("model")
+	if not is_instance_valid(actor) or not actor.visible:
+		return Vector2.INF
+	var origin := actor.find_child("PsiOrigin", true, false) as Node3D
+	var player := actor.get_meta("animation_player", null) as AnimationPlayer
+	if origin == null or player == null or player.assigned_animation != &"PsiCast":
+		return Vector2.INF
+	var attachment := origin.get_parent() as BoneAttachment3D
+	if attachment == null or attachment.bone_idx < 0:
+		return Vector2.INF
+	var skeleton := attachment.get_parent() as Skeleton3D
+	if skeleton == null:
+		return Vector2.INF
+	var elapsed := player.current_animation_position
+	player.seek(minf(0.20, player.current_animation_length), true)
+	var point := skeleton.to_global(skeleton.get_bone_global_pose(attachment.bone_idx) * origin.position)
+	player.seek(elapsed, true)
+	return to_global(_environment_point_to_world(point))
+
+
 func actor_body_center(key: String) -> Vector2:
 	var actor: Node3D = _actor_models.get(key, {}).get("model")
 	if not is_instance_valid(actor) or not actor.visible:

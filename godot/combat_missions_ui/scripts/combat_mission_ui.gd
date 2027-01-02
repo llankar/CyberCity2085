@@ -4069,7 +4069,9 @@ func _visual_attack(attacker_key: String, target_key: String, action_type: Strin
 		return 0.0
 	if kind in ["psi", "melee"] and _battlefield.has_method("actor_body_center") and not attacker.model_body_visible:
 		_battlefield.sync_environment_actor(_unit_tokens, attacker_key)
-		var native_origin: Vector2 = _battlefield.actor_body_center(attacker_key)
+		var native_origin: Vector2 = _battlefield.psi_origin_position(attacker_key) if kind == "psi" else Vector2.INF
+		if not native_origin.is_finite():
+			native_origin = _battlefield.actor_body_center(attacker_key)
 		if native_origin.is_finite():
 			a = native_origin
 	if kind == "melee" and visual_mode and not attacker.model_body_visible \
