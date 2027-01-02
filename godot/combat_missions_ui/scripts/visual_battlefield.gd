@@ -1350,6 +1350,8 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 		elif body.find_child("TripoTrackedService", true, false) != null:
 			if visual_key == "vehicle_terrestrial_military_07_drone_command_halftrack":
 				tread_profile = Vector3(0.628, 0.066, 6)
+			elif visual_key == "vehicle_terrestrial_military_08_mine_clearer":
+				tread_profile = Vector3(0.425, 0.077, 8)
 		if tread_profile != Vector3.ZERO and player.has_animation("Wheel_Roll") \
 				and body.find_child("TankTrackShoes", true, false) != null:
 			var tread_player := AnimationPlayer.new()
