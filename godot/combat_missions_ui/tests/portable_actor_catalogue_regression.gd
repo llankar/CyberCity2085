@@ -169,14 +169,18 @@ func check_vehicle(field, actor: Node3D, player: AnimationPlayer, key: String) -
 			field._update_actor_clip(actor, "move", true)
 			return player.current_animation == "Walk"
 		return true
-	if key in TRACKED_SCANNERS or (key == "vehicle_terrestrial_civil_06_utility_crawler"
-			and actor.has_meta("tread_player")):
+	if key in TRACKED_SCANNERS or actor.has_meta("tread_player"):
 		var treads := actor.get_meta("tread_player", null) as AnimationPlayer
 		if treads == null or player.current_animation != "Idle":
 			return false
 		var period := float(actor.get_meta("tread_cycle_distance"))
 		field._seek_distance_cycle(actor, treads, "Wheel_Roll", "tread_phase", period * 0.25, period)
-		return is_equal_approx(treads.current_animation_position, treads.get_animation("Wheel_Roll").length * 0.25)
+		if not is_equal_approx(treads.current_animation_position, treads.get_animation("Wheel_Roll").length * 0.25):
+			return false
+		if key in TRACKED_GUNS:
+			field._update_actor_clip(actor, "fire", true)
+			return player.current_animation == "Shoot"
+		return true
 	var radius := float(actor.get_meta("wheel_radius", 0.0))
 	if radius <= 0.0:
 		return false
