@@ -25,5 +25,8 @@ static func load_model(path: String) -> Node3D:
 		GLTFDocument.unregister_gltf_document_extension(repair)
 	if result != OK:
 		return null
+	for node: Dictionary in state.json.get("nodes", []):
+		if node.get("name", "") == "PreserveRestAnimationTracks":
+			return document.generate_scene(state, 30.0, false, false) as Node3D
 	return document.generate_scene(state) as Node3D
 
