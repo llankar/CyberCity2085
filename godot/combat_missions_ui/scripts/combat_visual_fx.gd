@@ -14,6 +14,9 @@ const ROBOT_RECRUIT_MELEE_CONTACT := 0.633333 / ROBOT_RECRUIT_MELEE_SPEED
 const ENEMY_MELEE_CONTACT_TIMES := {
 	"enemy_starver_20_long_claw": 0.30,
 	"enemy_mutant_animal_01_sewer_boar": 0.40,
+	"enemy_giant_robot_08_claw_demolisher": 0.63,
+	"enemy_giant_robot_17_blade_hunter": 0.63,
+	"enemy_giant_robot_19_mining_combat": 0.63,
 }
 const BALLISTIC_KINDS := ["fire", "plasma", "emp", "sensor_lock", "rocket", "flame", "rail", "toxin", "precision", "harpoon"]
 const ACTOR_FIRE_EFFECTS := {

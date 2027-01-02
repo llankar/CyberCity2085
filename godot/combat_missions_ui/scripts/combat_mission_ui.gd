@@ -3000,7 +3000,7 @@ func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_poi
 			statuses.append("suppressed")
 		target["status_effects"] = statuses
 		_log_event("%s suppressed: movement reduced for the next turn." % str(target.get("name", "Agent")))
-	if melee and damage > 0 and int(target.hp) > 0 and str(target.get("asset_id", "")).is_empty() \
+	if _uses_enemy_melee(str(enemy.get("enemy_theme", ""))) and damage > 0 and int(target.hp) > 0 and str(target.get("asset_id", "")).is_empty() \
 			and not target.get("starver_infected", false) \
 			and randf() < float(_mission_data().get("starver_bite_chance", 0.0)):
 		target["starver_infected"] = true
