@@ -1339,6 +1339,7 @@ func _instantiate_actor_model(kind: String, visual_key: String = "") -> Node3D:
 				actor.set_meta("facing_offset", -PI * 0.5)
 		var tread_profile: Vector3 = {
 			"vehicle_terrestrial_civil_06_utility_crawler": Vector3(0.55, 0.095, 6),
+			"vehicle_terrestrial_military_04_riot_crawler": Vector3(0.620922, 0.06, 7),
 			"vehicle_terrestrial_military_07_drone_command_halftrack": Vector3(0.62, 0.052, 7),
 			"vehicle_terrestrial_military_08_mine_clearer": Vector3(0.63, 0.078, 6),
 		}.get(visual_key, Vector3.ZERO)
