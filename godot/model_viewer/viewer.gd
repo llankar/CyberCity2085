@@ -106,7 +106,7 @@ func setup_controls() -> void:
 	catalogue.text = "Catalogue 3D"
 	catalogue.pressed.connect(open_catalogue)
 	row.add_child(catalogue)
-	delete_button.text = "Supprimer le GLB?"
+	delete_button.text = "Supprimer le GLB"
 	delete_button.disabled = true
 	delete_button.pressed.connect(confirm_model_deletion)
 	row.add_child(delete_button)
@@ -229,16 +229,17 @@ func show_catalogue_model() -> void:
 
 func setup_delete() -> void:
 	add_child(delete_dialog)
-	delete_dialog.title = "Supprimer le mod?le"
-	delete_dialog.ok_button_text = "Supprimer d?finitivement"
+	delete_dialog.title = "Supprimer le modèle"
+	delete_dialog.ok_button_text = "Supprimer définitivement"
 	delete_dialog.cancel_button_text = "Annuler"
 	delete_dialog.confirmed.connect(delete_current_model)
+	delete_dialog.canceled.connect(func() -> void: pending_delete_path = "")
 
 func confirm_model_deletion() -> void:
 	if model_path.is_empty():
 		return
 	pending_delete_path = model_path
-	delete_dialog.dialog_text = "Supprimer d?finitivement ce fichier ?\n%s" % pending_delete_path
+	delete_dialog.dialog_text = "Supprimer définitivement ce fichier ?\n%s" % pending_delete_path
 	delete_dialog.popup_centered()
 
 func delete_current_model() -> void:
@@ -247,7 +248,7 @@ func delete_current_model() -> void:
 	if path.is_empty() or path != model_path:
 		return
 	if path.get_extension().to_lower() != "glb" or DirAccess.dir_exists_absolute(path):
-		status.text = "La suppression est r?serv?e aux fichiers GLB."
+		status.text = "La suppression est réservée aux fichiers GLB."
 		return
 	var result := DirAccess.remove_absolute(path)
 	if result != OK:
@@ -262,7 +263,7 @@ func delete_current_model() -> void:
 	tracks.clear()
 	clear_clips()
 	delete_button.disabled = true
-	status.text = "%s supprim?." % path.get_file()
+	status.text = "%s supprimé." % path.get_file()
 
 func load_model(path: String) -> bool:
 	var candidate := GlbLoader.load_model(path)

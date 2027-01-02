@@ -16,6 +16,8 @@ Le bouton **Catalogue 3D** liste les GLB des personnages, véhicules,
 équipements et décors du catalogue actif. Filtrer la liste par nom puis
 double-cliquer sur un résultat. Le visualiseur affiche un GLB à la fois.
 
+Le bouton **Supprimer le GLB** ouvre une confirmation avec le chemin complet. Confirmer efface définitivement le fichier affich? de son emplacement et vide la vue.
+
 ## Validation
 
 ```powershell

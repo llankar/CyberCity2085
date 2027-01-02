@@ -39,6 +39,23 @@ func run() -> void:
 	passed = check(is_equal_approx(player.current_animation_position, viewer.timeline.max_value * 0.5), "Seeking failed") and passed
 	var loaded: Node3D = viewer.model
 	passed = check(not viewer.load_model("invalid.glb") and viewer.model == loaded, "Failed load discarded the current model") and passed
+	var deletion_fixture := OS.get_user_data_dir().path_join("delete-test-%d.glb" % OS.get_process_id())
+	if not check(DirAccess.copy_absolute(paths[0], deletion_fixture) == OK, "Could not create deletion fixture"):
+		quit(1)
+		return
+	if viewer.load_model(deletion_fixture):
+		viewer.delete_button.pressed.emit()
+		passed = check(viewer.delete_dialog.dialog_text.contains(deletion_fixture), "Confirmation omitted the file path") and passed
+		viewer.delete_dialog.canceled.emit()
+		passed = check(FileAccess.file_exists(deletion_fixture) and viewer.pending_delete_path.is_empty(), "Cancel did not preserve the file") and passed
+		viewer.delete_button.pressed.emit()
+		viewer.delete_dialog.confirmed.emit()
+		passed = check(not FileAccess.file_exists(deletion_fixture), "Confirmed deletion left the file on disk") and passed
+		passed = check(viewer.model == null and viewer.delete_button.disabled and viewer.tracks.is_empty(), "Confirmed deletion did not clear the viewer") and passed
+	else:
+		passed = check(false, "Deletion fixture failed to load")
+	if FileAccess.file_exists(deletion_fixture):
+		DirAccess.remove_absolute(deletion_fixture)
 	if passed:
 		print("MODEL_VIEWER_SMOKE_OK")
 	quit(0 if passed else 1)
