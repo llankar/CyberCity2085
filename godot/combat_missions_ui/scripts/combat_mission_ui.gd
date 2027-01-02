@@ -2346,11 +2346,15 @@ func _player_turn_ap(unit: Dictionary, stress_override: int = -1) -> int:
 	var stress := int(unit.get("stress", 0)) if stress_override < 0 else stress_override
 	return mini(2, budget) if stress >= 80 else budget
 
-func _uses_enemy_melee(theme: String) -> bool:
-	return theme.begins_with("starver") or theme == "mutant_animal"
+func _uses_enemy_melee(theme: String, visual_asset: String = "") -> bool:
+	return theme.begins_with("starver") or theme == "mutant_animal" or visual_asset in [
+		"enemy_giant_robot_08_claw_demolisher",
+		"enemy_giant_robot_17_blade_hunter",
+		"enemy_giant_robot_19_mining_combat",
+	]
 
-func _subtype_attack_range(subtype: String, theme: String = "") -> int:
-	if _uses_enemy_melee(theme):
+func _subtype_attack_range(subtype: String, theme: String = "", visual_asset: String = "") -> int:
+	if _uses_enemy_melee(theme, visual_asset):
 		return 1
 	match subtype:
 		"grunt":     return 10    # pistol — short
@@ -2417,8 +2421,10 @@ func _enemy_act(enemy_index: int) -> void:
 	var ap: int = int(enemy.get("ap", 2))
 	var theme := str(enemy.get("enemy_theme", ""))
 	var free_stride := int(ap > 0 and theme.begins_with("starver"))
-	var rng: int = _subtype_attack_range(subtype, theme)
-	var precision_specialist := subtype in ["elite", "commander"] \
+	var visual_asset := str(enemy.get("visual_asset", ""))
+	var melee := _uses_enemy_melee(theme, visual_asset)
+	var rng := _subtype_attack_range(subtype, theme, visual_asset)
+	var precision_specialist := not melee and subtype in ["elite", "commander"] \
 		and theme in ["corp_samurai_robot", "corp_37_robot", "novatek_hybrid"]
 	var previous_lock: Array = enemy.get("precision_lock", [])
 	enemy.erase("precision_lock")
@@ -2527,7 +2533,7 @@ func _enemy_act(enemy_index: int) -> void:
 	# Reserve one AP to shoot. Trained enemies may reposition to low cover.
 	var profile := _mission_data().get("tactical_profile", {}) as Dictionary
 	var raider := theme.begins_with("raider")
-	var prefers_cover := not raider and subtype in ["elite", "commander"] and float(profile.get("cover_bias", 1.0)) >= 1.0
+	var prefers_cover := not _uses_enemy_melee("", visual_asset) and not raider and subtype in ["elite", "commander"] and float(profile.get("cover_bias", 1.0)) >= 1.0
 	var has_shot := dist <= rng
 	var covered: bool = prefers_cover and _battlefield.has_low_cover_toward(ep, tp)
 	var move_budget := ap - int(ap > 1) + free_stride if not has_shot else 0
@@ -2754,7 +2760,7 @@ func _enemy_containment_act(enemy_index: int) -> void:
 func _enemy_containment_support(enemy_index: int) -> void:
 	var enemy := enemy_units[enemy_index]
 	var subtype := str(enemy.get("enemy_subtype", "grunt")).to_lower()
-	var reach := _subtype_attack_range(subtype, str(enemy.get("enemy_theme", "")))
+	var reach := _subtype_attack_range(subtype, str(enemy.get("enemy_theme", "")), str(enemy.get("visual_asset", "")))
 	var target := _enemy_engagement_target(enemy_index, subtype, reach)
 	if target >= 0 and int(enemy.get("ap", 0)) > 0:
 		var offset := _cell_position(player_units[target]) - _cell_position(enemy)
@@ -2833,7 +2839,7 @@ func _present_toxin_release(enemy_index: int, cell: Vector2i) -> void:
 func _enemy_attack(enemy_index: int, target_index: int, subtype: String, aim_point: Vector2 = Vector2.INF, suppress: bool = false, precision: bool = false) -> void:
 	var enemy  := enemy_units[enemy_index] as Dictionary
 	var target := player_units[target_index] as Dictionary
-	var melee := _uses_enemy_melee(str(enemy.get("enemy_theme", "")))
+	var melee := _uses_enemy_melee(str(enemy.get("enemy_theme", "")), str(enemy.get("visual_asset", "")))
 	var is_psi := subtype == "psi" and not melee
 
 	var damage: int
@@ -3819,7 +3825,7 @@ func _update_visual_context() -> void:
 			continue
 		var target_index := int(lock[0])
 		var marked_cell := Vector2i(int(lock[1]), int(lock[2]))
-		var reach := _subtype_attack_range(str(enemy.get("enemy_subtype", "")))
+		var reach := _subtype_attack_range(str(enemy.get("enemy_subtype", "")), str(enemy.get("enemy_theme", "")), str(enemy.get("visual_asset", "")))
 		if _precision_target_valid(enemy, target_index, marked_cell, reach):
 			_hud.precision_targets[target_index] = true
 			_battlefield.precision_lock_cells[marked_cell] = true
